@@ -4,12 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>제휴 업체 예약 · 홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=16">
+<link rel="stylesheet" href="app.css?v=17">
 <style>
-  .tabs{display:flex; gap:8px; margin-bottom:16px}
-  .tabs button{flex:1; padding:13px 8px; font-size:14px; font-weight:800; border-radius:12px;
-    border:1.5px solid var(--line); background:var(--card); color:var(--ink-soft); cursor:pointer; font-family:inherit}
+  .tabs{display:flex; gap:6px; margin-bottom:16px}
+  .tabs button{flex:1 1 0; min-width:0; padding:12px 4px; font-size:13px; font-weight:800; border-radius:12px;
+    border:1.5px solid var(--line); background:var(--card); color:var(--ink-soft); cursor:pointer;
+    font-family:inherit; white-space:nowrap}
   .tabs button.on{background:var(--pine); border-color:var(--pine); color:#fff}
+
+  .chead{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+  .chead .ct{flex:1 1 auto; min-width:0; font-size:15px; font-weight:800; white-space:nowrap;
+    overflow:hidden; text-overflow:ellipsis}
+  .chead button{flex:0 0 auto; padding:8px 13px; font-size:12.5px; white-space:nowrap; width:auto}
+
   .rsv{border:1.5px solid var(--line); border-radius:14px; padding:15px 16px; margin-bottom:10px; background:var(--card)}
   .rsv.wait{border-color:#b5710f; background:#fff9f0}
   .rsv.past{opacity:.55}
@@ -19,10 +26,34 @@
   .b-wait{background:#fff4e6; color:#7a5410; border:1px solid #e0c48d}
   .b-ok{background:#eef5f1; color:var(--pine); border:1px solid #cbdcd3}
   .sent{font-size:11.5px; color:var(--ink-soft); margin-top:8px; line-height:1.6}
+  .acts{display:flex; gap:8px; margin-top:11px}
+  .acts button{flex:1 1 0; padding:9px 4px; font-size:13px; width:auto}
+
   .sech{font-size:15px; font-weight:800; margin:0 0 14px; word-break:keep-all}
   .note{background:#eef5f1; border:1.5px solid var(--pine); border-radius:14px; padding:15px 17px; margin-bottom:16px}
   .note p{margin:0 0 7px; font-size:13px; color:var(--ink); line-height:1.6; word-break:keep-all}
   .note p:last-child{margin-bottom:0}
+
+  /* 캘린더 */
+  .calnav{display:flex; align-items:center; gap:8px; margin-bottom:12px}
+  .calnav .cm{flex:1 1 auto; text-align:center; font-size:16px; font-weight:800; color:var(--pine)}
+  .calnav button{flex:0 0 auto; width:38px; padding:8px 0; font-size:15px}
+  .cal{display:grid; grid-template-columns:repeat(7,1fr); gap:3px}
+  .cal .dw{text-align:center; font-size:11px; font-weight:800; color:var(--ink-soft); padding:5px 0}
+  .cal .dw.sun{color:#c0392b}
+  .cal .dc{min-height:62px; border:1px solid var(--line); border-radius:8px; padding:4px 3px;
+    background:var(--card); display:flex; flex-direction:column; gap:2px; cursor:pointer}
+  .cal .dc.empty{border-color:transparent; background:transparent; cursor:default}
+  .cal .dc.today{border-color:var(--pine); border-width:2px}
+  .cal .dc .dn{font-size:10.5px; font-weight:800; color:var(--ink-soft); text-align:center}
+  .cal .dc .dn.sun{color:#c0392b}
+  .cal .pill{font-size:9.5px; font-weight:800; line-height:1.3; padding:2px 3px; border-radius:4px;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .cal .pill.ok{background:#eef5f1; color:var(--pine)}
+  .cal .pill.wait{background:#fff4e6; color:#7a5410}
+  .calkey{display:flex; gap:12px; justify-content:center; margin-top:12px; font-size:11.5px; color:var(--ink-soft)}
+  .calkey span b{display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:4px}
+  #dayBox{margin-top:14px}
 </style>
 </head>
 <body>
@@ -43,10 +74,12 @@
 
   <div id="main" style="display:none">
     <div class="tabs">
-      <button id="tabNew" class="on">＋ 예약자 등록</button>
+      <button id="tabNew" class="on">＋ 등록</button>
       <button id="tabList">📋 전체 조회</button>
+      <button id="tabCal">📅 캘린더</button>
     </div>
 
+    <!-- 등록 -->
     <div id="paneNew">
       <div class="note">
         <p>📌 객실은 <b>숙소에서 직접 배정</b>합니다. 등록 후 입실 당일 오전에 예약자분께 객실과 비밀번호가 문자로 발송됩니다.</p>
@@ -69,13 +102,31 @@
       </div>
     </div>
 
+    <!-- 전체 조회 -->
     <div id="paneList" style="display:none">
       <div class="card">
-        <div class="row" style="margin-bottom:14px">
-          <div class="grow sech" style="margin:0">📋 예약자 전체 조회</div>
-          <button class="btn" id="reloadBtn" style="flex:0 0 auto; padding:8px 14px; font-size:13px">새로고침</button>
+        <div class="chead">
+          <div class="ct">📋 예약자 전체 조회</div>
+          <button class="btn" id="reloadBtn">새로고침</button>
         </div>
         <div id="listArea"><div class="empty">불러오는 중...</div></div>
+      </div>
+    </div>
+
+    <!-- 캘린더 -->
+    <div id="paneCal" style="display:none">
+      <div class="card">
+        <div class="calnav">
+          <button class="btn" id="calPrev">‹</button>
+          <div class="cm" id="calMonth">—</div>
+          <button class="btn" id="calNext">›</button>
+        </div>
+        <div class="cal" id="calGrid"></div>
+        <div class="calkey">
+          <span><b style="background:#eef5f1; border:1px solid #cbdcd3"></b>객실 배정 완료</span>
+          <span><b style="background:#fff4e6; border:1px solid #e0c48d"></b>배정 대기</span>
+        </div>
+        <div id="dayBox"></div>
       </div>
     </div>
   </div>
@@ -83,26 +134,55 @@
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 
+<!-- 수정 팝업 -->
+<div class="modal-bg" id="edModal">
+  <div class="modal">
+    <h3>예약 수정</h3>
+    <p style="margin-bottom:14px">변경하시면 예약자분께 변경 안내 문자가 발송됩니다.</p>
+    <div class="field"><label for="edNm">예약자 성함</label><input type="text" id="edNm" autocomplete="off"></div>
+    <div class="field"><label for="edPh">전화번호</label><input type="tel" id="edPh" inputmode="numeric"></div>
+    <div class="field hl"><label for="edCi">입실일</label><input type="date" id="edCi"></div>
+    <div class="field"><label for="edNg">숙박 일수</label>
+      <div class="selwrap"><select id="edNg">
+        <option value="1">1박</option><option value="2">2박</option><option value="3">3박</option>
+      </select></div></div>
+    <div class="field" style="margin-bottom:18px"><label>퇴실일</label>
+      <div style="background:var(--paper); border:1px solid var(--line); border-radius:11px; padding:12px 13px; font-size:14px; font-weight:700; color:var(--pine)" id="edCoView">—</div></div>
+    <div class="modal-btns">
+      <button class="btn" id="edCancel">닫기</button>
+      <button class="btn btn-primary" id="edOk">저장하기</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 <script>
-  var PW = '';
+  var PW = '', ROWS = [], calY = 0, calM = 0, EDKEY = '';
   loadConfig(function(c){});
   document.getElementById('ci').value = todayISO();
 
-  function calcOut(){
-    var ci = document.getElementById('ci').value;
-    var n = parseInt(document.getElementById('ng').value, 10) || 1;
-    if(!ci){ document.getElementById('coView').textContent = '—'; return; }
+  function outDate(ci, n){
     var d = new Date(ci + 'T00:00:00'); d.setDate(d.getDate() + n);
-    var w = ['일','월','화','수','목','금','토'][d.getDay()];
-    document.getElementById('coView').textContent =
-      (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + w + ') 오전 11시 퇴실';
+    return d;
   }
-  document.getElementById('ci').addEventListener('change', calcOut);
-  document.getElementById('ng').addEventListener('change', calcOut);
-  calcOut();
+  function outLabel(ci, n){
+    if(!ci) return '—';
+    var d = outDate(ci, n);
+    var w = ['일','월','화','수','목','금','토'][d.getDay()];
+    return (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + w + ') 오전 11시 퇴실';
+  }
+  function bindCalc(ciId, ngId, viewId){
+    function f(){ document.getElementById(viewId).textContent =
+      outLabel(document.getElementById(ciId).value, parseInt(document.getElementById(ngId).value,10)||1); }
+    document.getElementById(ciId).addEventListener('change', f);
+    document.getElementById(ngId).addEventListener('change', f);
+    f();
+  }
+  bindCalc('ci','ng','coView');
+  bindCalc('edCi','edNg','edCoView');
 
+  // ---------- 로그인 ----------
   document.getElementById('loginBtn').addEventListener('click', function(){
     var v = document.getElementById('pw').value.trim();
     if(!v){ toast('비밀번호를 입력해 주세요.'); return; }
@@ -113,6 +193,7 @@
         PW = v;
         document.getElementById('login').style.display='none';
         document.getElementById('main').style.display='block';
+        var n = new Date(); calY = n.getFullYear(); calM = n.getMonth();
         render(res);
       } else { toast((res&&res.msg)||'비밀번호가 올바르지 않습니다.'); }
     }).catch(function(){ b.disabled=false; b.textContent='확인'; toast('통신 오류가 발생했어요.'); });
@@ -121,20 +202,22 @@
     if(e.key==='Enter') document.getElementById('loginBtn').click();
   });
 
-  function switchTab(which){
-    var n = which==='new';
-    document.getElementById('tabNew').className = n ? 'on' : '';
-    document.getElementById('tabList').className = n ? '' : 'on';
-    document.getElementById('paneNew').style.display = n ? 'block' : 'none';
-    document.getElementById('paneList').style.display = n ? 'none' : 'block';
-    if(!n) load();
+  // ---------- 탭 ----------
+  function switchTab(w){
+    document.getElementById('tabNew').className  = (w==='new')  ? 'on' : '';
+    document.getElementById('tabList').className = (w==='list') ? 'on' : '';
+    document.getElementById('tabCal').className  = (w==='cal')  ? 'on' : '';
+    document.getElementById('paneNew').style.display  = (w==='new')  ? 'block' : 'none';
+    document.getElementById('paneList').style.display = (w==='list') ? 'block' : 'none';
+    document.getElementById('paneCal').style.display  = (w==='cal')  ? 'block' : 'none';
+    if(w!=='new') load();
   }
   document.getElementById('tabNew').addEventListener('click', function(){ switchTab('new'); });
   document.getElementById('tabList').addEventListener('click', function(){ switchTab('list'); });
+  document.getElementById('tabCal').addEventListener('click', function(){ switchTab('cal'); });
   document.getElementById('reloadBtn').addEventListener('click', load);
 
   function load(){
-    document.getElementById('listArea').innerHTML = '<div class="empty">불러오는 중...</div>';
     api('corpList', {pw:PW}).then(render).catch(function(){
       document.getElementById('listArea').innerHTML = '<div class="empty">불러오지 못했어요.</div>';
     });
@@ -142,45 +225,183 @@
 
   function esc(t){ return String(t==null?'':t).replace(/[&<>"]/g, function(m){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]; }); }
+  function fmt(d){ if(!d) return ''; var p=d.split('-'); return parseInt(p[1],10)+'/'+parseInt(p[2],10); }
+  function ngNum(s){ var m=String(s||'').match(/(\d)/); return m?parseInt(m[1],10):1; }
 
-  function fmt(d){
-    if(!d) return '';
-    var p = d.split('-');
-    return parseInt(p[1],10) + '/' + parseInt(p[2],10);
+  // ---------- 목록 ----------
+  function render(res){
+    if(!res || !res.ok){
+      document.getElementById('listArea').innerHTML = '<div class="empty">'+((res&&res.msg)||'불러오기 실패')+'</div>';
+      return;
+    }
+    ROWS = res.rows || [];
+    var a = document.getElementById('listArea');
+    if(!ROWS.length){ a.innerHTML = '<div class="empty">등록된 예약이 없습니다.</div>'; }
+    else {
+      var h = '';
+      ROWS.forEach(function(r){
+        var wait = !r.room;
+        h += '<div class="rsv'+(r.past?' past':(wait?' wait':''))+'">'
+          + '<div class="d1">'+fmt(r.checkin)+' ~ '+fmt(r.checkout)+' · '+esc(r.nights)+'</div>'
+          + '<div class="d2">'+esc(r.name)+'님 · '+esc(r.phone)+'</div>'
+          + '<span class="badge '+(wait?'b-wait':'b-ok')+'">'+(wait?'객실 배정 대기':esc(r.room)+' 배정 완료')+'</span>';
+        var s = [];
+        if(r.sent1) s.push('· '+esc(r.sent1));
+        if(r.sent2) s.push('· '+esc(r.sent2));
+        if(r.sent3) s.push('· '+esc(r.sent3));
+        if(s.length) h += '<div class="sent">'+s.join('<br>')+'</div>';
+        if(!r.past){
+          h += '<div class="acts">'
+            + '<button class="btn edit" data-key="'+esc(r.key)+'">수정</button>'
+            + '<button class="del cancel" data-key="'+esc(r.key)+'">예약 취소</button>'
+            + '</div>';
+        }
+        h += '</div>';
+      });
+      a.innerHTML = h;
+      bindRowBtns(a);
+    }
+    drawCal();
   }
 
-  function render(res){
-    var a = document.getElementById('listArea');
-    if(!res || !res.ok){ a.innerHTML = '<div class="empty">'+((res&&res.msg)||'불러오기 실패')+'</div>'; return; }
-    if(!res.rows.length){ a.innerHTML = '<div class="empty">등록된 예약이 없습니다.</div>'; return; }
-    var h = '';
-    res.rows.forEach(function(r){
-      var wait = !r.room;
-      h += '<div class="rsv'+(r.past?' past':(wait?' wait':''))+'">'
-        + '<div class="d1">'+fmt(r.checkin)+' ~ '+fmt(r.checkout)+' · '+esc(r.nights)+'</div>'
-        + '<div class="d2">'+esc(r.name)+'님 · '+esc(r.phone)+'</div>'
-        + '<span class="badge '+(wait?'b-wait':'b-ok')+'">'+(wait?'객실 배정 대기':esc(r.room)+' 배정 완료')+'</span>';
-      var s = [];
-      if(r.sent1) s.push('· '+esc(r.sent1));
-      if(r.sent2) s.push('· '+esc(r.sent2));
-      if(r.sent3) s.push('· '+esc(r.sent3));
-      if(s.length) h += '<div class="sent">'+s.join('<br>')+'</div>';
-      if(!r.past) h += '<button class="del cancel" data-key="'+esc(r.key)+'" style="width:100%; padding:9px; margin-top:10px">예약 취소</button>';
-      h += '</div>';
-    });
-    a.innerHTML = h;
-    a.querySelectorAll('button.cancel').forEach(function(btn){
+  function bindRowBtns(scope){
+    scope.querySelectorAll('button.cancel').forEach(function(btn){
       btn.addEventListener('click', function(){
-        if(!confirm('이 예약을 취소할까요? 숙소에도 알림이 전달됩니다.')) return;
+        if(!confirm('이 예약을 취소할까요?\n예약자분께 취소 안내 문자가 발송되고, 숙소에도 알림이 전달됩니다.')) return;
         var b=this; b.disabled=true; b.textContent='취소 중...';
         api('corpCancel', {pw:PW, key:this.getAttribute('data-key')}).then(function(rr){
-          if(rr && rr.ok){ toast('취소되었습니다.', 1); load(); }
+          if(rr && rr.ok){ toast('✅ '+rr.msg, 1); load(); }
           else { b.disabled=false; b.textContent='예약 취소'; toast((rr&&rr.msg)||'취소 실패'); }
         }).catch(function(){ b.disabled=false; b.textContent='예약 취소'; toast('통신 오류'); });
       });
     });
+    scope.querySelectorAll('button.edit').forEach(function(btn){
+      btn.addEventListener('click', function(){ openEdit(this.getAttribute('data-key')); });
+    });
   }
 
+  // ---------- 수정 ----------
+  function openEdit(key){
+    var r = null;
+    for(var i=0;i<ROWS.length;i++){ if(ROWS[i].key===key){ r=ROWS[i]; break; } }
+    if(!r){ toast('예약 정보를 찾지 못했어요.'); return; }
+    EDKEY = key;
+    document.getElementById('edNm').value = r.name;
+    document.getElementById('edPh').value = r.phone;
+    document.getElementById('edCi').value = r.checkin;
+    document.getElementById('edNg').value = String(ngNum(r.nights));
+    document.getElementById('edCoView').textContent = outLabel(r.checkin, ngNum(r.nights));
+    document.getElementById('edModal').className = 'modal-bg show';
+  }
+  document.getElementById('edCancel').addEventListener('click', function(){
+    document.getElementById('edModal').className = 'modal-bg';
+  });
+  document.getElementById('edModal').addEventListener('click', function(e){
+    if(e.target.id==='edModal') this.className = 'modal-bg';
+  });
+  document.getElementById('edOk').addEventListener('click', function(){
+    var d = {
+      pw: PW, key: EDKEY,
+      name: document.getElementById('edNm').value.trim(),
+      phone: document.getElementById('edPh').value,
+      checkin: document.getElementById('edCi').value,
+      nights: document.getElementById('edNg').value
+    };
+    if(!d.name){ toast('예약자 성함을 입력해 주세요.'); return; }
+    if(d.phone.replace(/[^0-9]/g,'').length < 10){ toast('전화번호를 정확히 입력해 주세요.'); return; }
+    if(!d.checkin){ toast('입실일을 선택해 주세요.'); return; }
+    var b=this; b.disabled=true; b.textContent='저장 중...';
+    api('corpUpdate', d).then(function(rr){
+      b.disabled=false; b.textContent='저장하기';
+      document.getElementById('edModal').className = 'modal-bg';
+      if(rr && rr.ok){ toast('✅ '+rr.msg, 1); load(); }
+      else { toast((rr&&rr.msg)||'수정 실패'); }
+    }).catch(function(){ b.disabled=false; b.textContent='저장하기'; toast('통신 오류'); });
+  });
+
+  // ---------- 캘린더 ----------
+  document.getElementById('calPrev').addEventListener('click', function(){
+    calM--; if(calM<0){ calM=11; calY--; } drawCal();
+  });
+  document.getElementById('calNext').addEventListener('click', function(){
+    calM++; if(calM>11){ calM=0; calY++; } drawCal();
+  });
+
+  function pad(n){ return (n<10?'0':'')+n; }
+
+  function drawCal(){
+    var g = document.getElementById('calGrid');
+    if(!g) return;
+    document.getElementById('calMonth').textContent = calY + '년 ' + (calM+1) + '월';
+    var first = new Date(calY, calM, 1);
+    var last  = new Date(calY, calM+1, 0).getDate();
+    var lead  = first.getDay();
+    var today = todayISO();
+
+    // 날짜별 투숙 목록 (입실~퇴실 전날까지 채움)
+    var byDay = {};
+    ROWS.forEach(function(r){
+      var n = ngNum(r.nights);
+      for(var k=0;k<n;k++){
+        var d = new Date(r.checkin + 'T00:00:00'); d.setDate(d.getDate()+k);
+        var key = d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+        (byDay[key] = byDay[key] || []).push(r);
+      }
+    });
+
+    var h = '';
+    ['일','월','화','수','목','금','토'].forEach(function(w,i){
+      h += '<div class="dw'+(i===0?' sun':'')+'">'+w+'</div>';
+    });
+    for(var i=0;i<lead;i++) h += '<div class="dc empty"></div>';
+    for(var dnum=1; dnum<=last; dnum++){
+      var key = calY+'-'+pad(calM+1)+'-'+pad(dnum);
+      var list = byDay[key] || [];
+      var dow = new Date(calY, calM, dnum).getDay();
+      h += '<div class="dc'+(key===today?' today':'')+'" data-day="'+key+'">'
+        + '<div class="dn'+(dow===0?' sun':'')+'">'+dnum+'</div>';
+      list.slice(0,2).forEach(function(r){
+        h += '<div class="pill '+(r.room?'ok':'wait')+'">'+esc(r.room || '대기')+'</div>';
+      });
+      if(list.length>2) h += '<div class="pill ok">+'+(list.length-2)+'</div>';
+      h += '</div>';
+    }
+    g.innerHTML = h;
+    g.querySelectorAll('.dc[data-day]').forEach(function(c){
+      c.addEventListener('click', function(){ showDay(this.getAttribute('data-day'), byDay); });
+    });
+    document.getElementById('dayBox').innerHTML = '';
+  }
+
+  function showDay(key, byDay){
+    var list = byDay[key] || [];
+    var p = key.split('-');
+    var w = ['일','월','화','수','목','금','토'][new Date(key+'T00:00:00').getDay()];
+    var h = '<div class="chead" style="margin-bottom:10px"><div class="ct">'
+      + parseInt(p[1],10)+'월 '+parseInt(p[2],10)+'일('+w+') 투숙 '+list.length+'건</div></div>';
+    if(!list.length){ h += '<div class="empty">예약이 없습니다.</div>'; }
+    else {
+      list.forEach(function(r){
+        var wait = !r.room;
+        h += '<div class="rsv'+(wait?' wait':'')+'">'
+          + '<div class="d1">'+esc(r.room || '객실 배정 대기')+'</div>'
+          + '<div class="d2">'+esc(r.name)+'님 · '+esc(r.phone)+'</div>'
+          + '<div class="d2">'+fmt(r.checkin)+' ~ '+fmt(r.checkout)+' · '+esc(r.nights)+'</div>';
+        if(!r.past){
+          h += '<div class="acts">'
+            + '<button class="btn edit" data-key="'+esc(r.key)+'">수정</button>'
+            + '<button class="del cancel" data-key="'+esc(r.key)+'">예약 취소</button>'
+            + '</div>';
+        }
+        h += '</div>';
+      });
+    }
+    var box = document.getElementById('dayBox');
+    box.innerHTML = h;
+    bindRowBtns(box);
+  }
+
+  // ---------- 등록 ----------
   document.getElementById('regBtn').addEventListener('click', function(){
     var d = {
       pw: PW,
@@ -199,6 +420,7 @@
         toast('✅ '+res.msg, 1);
         document.getElementById('nm').value='';
         document.getElementById('ph').value='';
+        load();
         if(res.dup) setTimeout(function(){ toast('※ 같은 기간에 기존 예약 '+res.dup+'건이 있어 숙소 확인이 필요할 수 있습니다.'); }, 2600);
       } else { toast((res&&res.msg)||'등록에 실패했어요.'); }
     }).catch(function(){ b.disabled=false; b.textContent='예약 등록하기'; toast('통신 오류가 발생했어요.'); });
