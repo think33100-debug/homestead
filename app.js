@@ -1,7 +1,7 @@
 /* 홈스테드 스테이 — 공통 스크립트
    API_URL: Apps Script 웹앱 주소(/exec).
    배포를 새로 만들어 주소가 바뀌면 이 값만 교체하면 됩니다. */
-var API_URL = 'https://script.google.com/macros/s/AKfycbwl45g0cPGmFV2eRZ9bP2HlJ1ug55M8QhaR3zdDZArv8IWvwixKM2r2w0z7vqQQCyxZ/exec';
+var API_URL = 'https://script.google.com/macros/s/AKfycbxYXqfZ3h6yy8M55BU7xiQAriE7J-KncaZxBVF7F0_OrGoaCAYKiHnYzQs5VjG-a81a/exec';
 
 var CFG = {};
 
