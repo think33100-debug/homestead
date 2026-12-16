@@ -717,10 +717,8 @@
         + '<button class="btn cedit" data-key="'+esc(c.key)+'">예약 수정</button>'
         + '<button class="del ccancel" data-key="'+esc(c.key)+'">예약 취소</button>'
         + '</div>';
-      if (c.room) {
-        h += '<button class="btn cprev" data-key="'+esc(c.key)+'" style="margin-top:8px; padding:10px; font-size:13.5px; width:100%; background:#b5710f; color:#fff; border-color:transparent">✉️ 입실 안내 문자 확인 후 보내기</button>'
-          + '<div class="cpvbox" data-key="'+esc(c.key)+'" style="display:none; margin-top:10px"></div>';
-      }
+      h += '<button class="btn cprev" data-key="'+esc(c.key)+'" style="margin-top:8px; padding:10px; font-size:13.5px; width:100%; background:#b5710f; color:#fff; border-color:transparent">✉️ 입실 안내 문자 내용 보기</button>'
+        + '<div class="cpvbox" data-key="'+esc(c.key)+'" style="display:none; margin-top:10px"></div>';
       var sn = [];
       if(c.sent1) sn.push('· '+esc(c.sent1));
       if(c.sent2) sn.push('· '+esc(c.sent2));
@@ -774,38 +772,69 @@
         this.textContent = open ? '수정 닫기' : '예약 수정';
       });
     });
+    // 카드에서 현재 선택된 객실
+    function pickedRoom(key){
+      var sel = area.querySelector('select.roomsel[data-key="'+key+'"]');
+      return sel ? sel.value : '';
+    }
+    // 미리보기 그리기 (객실 바꾸면 다시 호출돼 내용이 갱신됨)
+    function drawPreview(key){
+      var box = area.querySelector('.cpvbox[data-key="'+key+'"]');
+      if(!box || box.style.display !== 'block') return;
+      box.innerHTML = '<div class="empty">불러오는 중...</div>';
+      google.script.run
+        .withSuccessHandler(function(r){
+          if(!r || !r.ok){ box.innerHTML = '<div class="empty">'+((r&&r.msg)||'불러오기 실패')+'</div>'; return; }
+          var hh = '';
+          if (r.block) hh += '<div style="background:#fff1f1; border:2px solid #c0392b; color:#9b2c2c; border-radius:10px; padding:12px 13px; font-size:12.5px; font-weight:800; margin-bottom:8px; line-height:1.55">🚨 발송 불가<br>'+esc(r.block)+'<br><span style="font-weight:600">다른 손님 방의 비밀번호가 나갈 수 있어 막았습니다.</span></div>';
+          if (r.warn) hh += '<div style="background:#fff1f1; border:1.5px solid #c0392b; color:#9b2c2c; border-radius:10px; padding:11px 13px; font-size:12.5px; font-weight:700; margin-bottom:8px; line-height:1.5">🚨 '+esc(r.warn)+'</div>';
+          if (r.sent) hh += '<div style="background:#fff4e6; border:1px solid #e0c48d; color:#7a5410; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-bottom:8px">이미 발송된 기록이 있습니다 — '+esc(r.sent)+'</div>';
+          if (r.willAssign) hh += '<div style="background:#eef6ef; border:1px solid #bcd6bf; color:#2f5d36; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-bottom:8px">발송하면 <b>'+esc(r.room)+'</b>으로 배정됩니다'+(r.savedRoom?' (현재 '+esc(r.savedRoom)+')':'')+'</div>';
+          hh += '<div style="background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:11px 13px; font-size:12.5px; margin-bottom:8px">'
+             +  '받는 사람 <b>'+esc(r.name)+'</b>님 · <b>'+esc(r.phone)+'</b><br>객실 <b>'+esc(r.room)+'</b> · '+esc(r.checkin)+' ~ '+esc(r.checkout)+'</div>';
+          hh += '<div style="background:#fff; border:1.5px solid var(--pine); border-radius:12px; padding:13px 14px; font-size:13px; line-height:1.65; white-space:pre-wrap; word-break:break-all">'+esc(r.text)+'</div>';
+          if (r.block) {
+            hh += '<button class="btn" disabled style="margin-top:9px; padding:11px; font-size:14px; width:100%; opacity:.5">발송 불가 — 객실 중복</button>';
+          } else {
+            hh += '<button class="btn csend" style="margin-top:9px; padding:11px; font-size:14px; width:100%; background:var(--pine); color:#fff; border-color:transparent">이 내용으로 발송하기</button>';
+          }
+          box.innerHTML = hh;
+          var sb = box.querySelector('button.csend');
+          if (sb) sb.addEventListener('click', function(){
+            if(!confirm(r.name+'님('+r.phone+')께 '+r.room+' 안내를 발송할까요?')) return;
+            var b=this;
+            var fire = function(force){
+              b.disabled=true; b.textContent='발송 중...';
+              google.script.run
+                .withSuccessHandler(function(rr){ b.disabled=false; b.textContent='이 내용으로 발송하기';
+                  if(rr&&rr.ok){ toast('✅ '+rr.msg); box.style.display='none'; loadCorp(); return; }
+                  if(rr&&rr.needConfirm){
+                    if(confirm('⚠️ '+rr.msg+'\n\n[확인]을 누르면 같은 번호로 한 통 더 나갑니다.')) fire(true);
+                    return;
+                  }
+                  alert((rr&&rr.msg)||'발송 실패'); })
+                .withFailureHandler(function(e){ b.disabled=false; b.textContent='이 내용으로 발송하기'; toast('오류: '+e); })
+                .corpSendCheckin(PW, key, force, r.room);
+            };
+            fire(false);
+          });
+        })
+        .withFailureHandler(function(e){ box.innerHTML = '<div class="empty">오류: '+e+'</div>'; })
+        .corpPreviewCheckin(PW, key, pickedRoom(key));
+    }
     area.querySelectorAll('button.cprev').forEach(function(btn){
       btn.addEventListener('click', function(){
         var key = this.getAttribute('data-key');
         var box = area.querySelector('.cpvbox[data-key="'+key+'"]');
-        if (box.style.display === 'block') { box.style.display='none'; return; }
+        if (box.style.display === 'block') { box.style.display='none'; this.textContent='✉️ 입실 안내 문자 내용 보기'; return; }
         box.style.display = 'block';
-        box.innerHTML = '<div class="empty">불러오는 중...</div>';
-        google.script.run
-          .withSuccessHandler(function(r){
-            if(!r || !r.ok){ box.innerHTML = '<div class="empty">'+((r&&r.msg)||'불러오기 실패')+'</div>'; return; }
-            var hh = '';
-            if (r.warn) hh += '<div style="background:#fff1f1; border:1.5px solid #c0392b; color:#9b2c2c; border-radius:10px; padding:11px 13px; font-size:12.5px; font-weight:700; margin-bottom:8px; line-height:1.5">🚨 '+esc(r.warn)+'</div>';
-            if (r.sent) hh += '<div style="background:#fff4e6; border:1px solid #e0c48d; color:#7a5410; border-radius:10px; padding:10px 12px; font-size:12.5px; margin-bottom:8px">이미 발송된 기록이 있습니다 — '+esc(r.sent)+'</div>';
-            hh += '<div style="background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:11px 13px; font-size:12.5px; margin-bottom:8px">'
-               +  '받는 사람 <b>'+esc(r.name)+'</b>님 · <b>'+esc(r.phone)+'</b><br>객실 <b>'+esc(r.room)+'</b> · '+esc(r.checkin)+' ~ '+esc(r.checkout)+'</div>';
-            hh += '<div style="background:#fff; border:1.5px solid var(--pine); border-radius:12px; padding:13px 14px; font-size:13px; line-height:1.65; white-space:pre-wrap; word-break:break-all">'+esc(r.text)+'</div>';
-            hh += '<button class="btn csend" data-key="'+esc(key)+'" style="margin-top:9px; padding:11px; font-size:14px; width:100%; background:var(--pine); color:#fff; border-color:transparent">이 내용으로 발송하기</button>';
-            box.innerHTML = hh;
-            box.querySelector('button.csend').addEventListener('click', function(){
-              if(!confirm(r.name+'님('+r.phone+')께 발송할까요?')) return;
-              var b=this; b.disabled=true; b.textContent='발송 중...';
-              google.script.run
-                .withSuccessHandler(function(rr){ b.disabled=false; b.textContent='이 내용으로 발송하기';
-                  if(rr&&rr.ok){ toast('✅ '+rr.msg); box.style.display='none'; loadCorp(); }
-                  else { toast((rr&&rr.msg)||'발송 실패'); } })
-                .withFailureHandler(function(e){ b.disabled=false; b.textContent='이 내용으로 발송하기'; toast('오류: '+e); })
-                .corpSendCheckin(PW, key);
-            });
-          })
-          .withFailureHandler(function(e){ box.innerHTML = '<div class="empty">오류: '+e+'</div>'; })
-          .corpPreviewCheckin(PW, key);
+        this.textContent = '✉️ 내용 닫기';
+        drawPreview(key);
       });
+    });
+    // 객실 드롭다운을 바꾸면 열려 있는 미리보기 내용이 즉시 갱신
+    area.querySelectorAll('select.roomsel').forEach(function(sel){
+      sel.addEventListener('change', function(){ drawPreview(this.getAttribute('data-key')); });
     });
     area.querySelectorAll('button.e-save').forEach(function(btn){
       btn.addEventListener('click', function(){
