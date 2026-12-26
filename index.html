@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=19">
+<link rel="stylesheet" href="app.css?v=20">
 <style>
   body{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 18px 48px}
   .item{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line);
@@ -77,6 +77,12 @@
     <div class="grow"><div class="t" data-i18n="mTipT">꼭 읽어주세요 · 이용 Tip</div><div class="d" data-i18n="mTipD">도어락 · 세탁실 · 어메니티 · 맛집</div></div>
     <div class="arw">›</div>
   </a>
+
+  <a class="item" href="option.html">
+    <div class="emo">⏰</div>
+    <div class="grow"><div class="t" data-i18n="mOptT">추가 옵션 신청 · 요금 안내</div><div class="d" data-i18n="mOptD">얼리 · 레이트 · 여유스테이 · 인원/침구 · 아기의자</div></div>
+    <div class="arw">›</div>
+  </a>
   <a class="item" href="checkout.html">
     <div class="emo">🚪</div>
     <div class="grow"><div class="t" data-i18n="mOutT">퇴실하기</div><div class="d" data-i18n="mOutD">퇴실 완료 알림</div></div>
@@ -88,11 +94,6 @@
     <div class="arw">›</div>
   </a>
 
-  <a class="item" href="option.html">
-    <div class="emo">⏰</div>
-    <div class="grow"><div class="t" data-i18n="mOptT">얼리 및 레이트 체크아웃 신청</div><div class="d" data-i18n="mOptD">1시간 20,000원 · 여유스테이 30,000원</div></div>
-    <div class="arw">›</div>
-  </a>
   <a class="item" id="mWay" href="#" target="_blank" rel="noopener" style="display:none">
     <div class="emo">🗺️</div>
     <div class="grow"><div class="t" data-i18n="mWayT">홈스테드 오시는 길</div><div class="d" data-i18n="mWayD">골목 안 위치 · 찾아오는 방법</div></div>
@@ -141,8 +142,8 @@
 
     <details>
       <summary><span class="rank">5</span><span data-i18n="faqQ5">얼리 체크인 · 레이트 체크아웃 되나요?</span></summary>
-      <div class="fa" data-i18n="faqA5">가능합니다. <b>1시간 20,000원</b>, 여유스테이(체크인 2시간 전 ~ 체크아웃 1시간 후) <b>30,000원</b>이에요. 객실 사정에 따라 조기 마감될 수 있어 미리 신청해 주시면 좋습니다.<br>
-      → <a href="option.html">얼리 · 레이트 신청하기</a></div>
+      <div class="fa" data-i18n="faqA5">가능합니다. <b>1시간당 20,000원</b>(얼리 1시간 → 14시 입실 / 레이트 1시간 → 12시 퇴실)이고, <b>여유 스테이 패키지</b>는 <b>30,000원</b>으로 <b>청소가 끝나는 대로 가장 빠르게 입실 + 12시 퇴실</b>이에요. 하루 2팀 선착순이라 미리 신청해 주시면 좋습니다.<br>
+      → <a href="option.html">추가 옵션 요금표 · 신청하기</a></div>
     </details>
 
     <details>
@@ -162,8 +163,8 @@
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=19"></script>
-<script src="i18n.js?v=19"></script>
+<script src="app.js?v=20"></script>
+<script src="i18n.js?v=20"></script>
 <script>
   loadConfig(function(c){
     if(c.placeName) document.getElementById('title').textContent = c.placeName;

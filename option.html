@@ -3,21 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>얼리 및 레이트 체크아웃 신청 · 홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=19">
+<title>추가 옵션 신청 · 요금 안내 · 홈스테드 스테이</title>
+<link rel="stylesheet" href="app.css?v=20">
 </head>
 <body>
 <a class="homefab" href="index.html" aria-label="홈으로">🏠</a>
 <div class="wrap">
+  <div id="langBar"></div>
   <header>
     <img class="logo" alt="홈스테드 스테이">
     <div class="eyebrow">OPTION</div>
-    <h1>얼리 및 레이트 체크아웃 신청</h1>
+    <h1 data-i18n="oH1">추가 옵션 신청 · 요금 안내</h1>
     <p class="tagline">Together we are home</p>
-    <p class="lead">조금 더 여유로운 시간을 원하신다면<br>미리 신청해 주세요.</p>
+    <p class="lead" data-i18n="oLead">얼리 · 레이트 체크아웃, 여유 스테이,<br>인원 · 침구 추가까지 한 곳에서 확인하세요.</p>
   </header>
 
-  <div class="warn" style="margin-top:0">
+  <div class="basebox">
+    <div class="b"><div class="bl" data-i18n="oBaseIn">기본 체크인</div><div class="bv">15:00</div></div>
+    <div class="b"><div class="bl" data-i18n="oBaseOut">기본 체크아웃</div><div class="bv">11:00</div></div>
+  </div>
+
+  <div class="ptabwrap">
+    <table class="ptab">
+      <thead><tr><th data-i18n="oThOpt">추가 옵션</th><th data-i18n="oThPrice">요금</th></tr></thead>
+      <tbody>
+        <tr class="hot">
+          <td><div class="pn" data-i18n="oStayN">✨ 여유 스테이 패키지</div><div class="pt" data-i18n="oStayT">청소 완료 즉시 입실 · 12:00 퇴실<br>하루 2팀 선착순</div></td>
+          <td data-i18n="oPrStay"><span class="pp">30,000원</span><span class="pps">BEST</span></td>
+        </tr>
+        <tr>
+          <td><div class="pn" data-i18n="oEarlyN">🌅 얼리 체크인</div><div class="pt" data-i18n="oEarlyT">1시간 → 14:00 입실<br>2시간 → 13:00 입실</div></td>
+          <td data-i18n="oPrHour"><span class="pp">20,000원</span><span class="pps">1시간당</span></td>
+        </tr>
+        <tr>
+          <td><div class="pn" data-i18n="oLateN">🌙 레이트 체크아웃</div><div class="pt" data-i18n="oLateT">1시간 → 12:00 퇴실<br>2시간 → 13:00 퇴실</div></td>
+          <td data-i18n="oPrHour"><span class="pp">20,000원</span><span class="pps">1시간당</span></td>
+        </tr>
+        <tr>
+          <td><div class="pn" data-i18n="oGuestN">🛏️ 인원 추가</div><div class="pt" data-i18n="oGuestT">침구 1세트 포함<br>입실 전 미리 알려주세요</div></td>
+          <td data-i18n="oPrGuest"><span class="pp">20,000원</span><span class="pps">1인당</span></td>
+        </tr>
+        <tr>
+          <td><div class="pn" data-i18n="oBedN">🧺 침구만 추가</div><div class="pt" data-i18n="oBedT">인원 추가 없이 침구만</div></td>
+          <td data-i18n="oPrBed"><span class="pp">10,000원</span><span class="pps">1세트당</span></td>
+        </tr>
+        <tr>
+          <td><div class="pn" data-i18n="oBabyN">🍼 아기의자 대여</div><div class="pt" data-i18n="oBabyT">청소 시 객실에 넣어드립니다</div></td>
+          <td data-i18n="oPrFree"><span class="pp">무료</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn" style="margin-top:0" data-i18n="oWarn">
     ⚠️ <b>신청 전 꼭 확인해 주세요</b><br>
     · 얼리체크인 · 레이트체크아웃은 <b>1시간당 20,000원</b>의 추가 요금이 발생합니다.<br>
     · 청소 일정 조율이 필요해 <b>반드시 사전에 문의</b> 부탁드립니다.<br>
@@ -26,30 +64,40 @@
   </div>
 
   <div class="card">
-    <div style="font-size:14px; font-weight:800; margin-bottom:12px">1. 원하시는 옵션을 선택해 주세요</div>
+    <div style="font-size:14px; font-weight:800; margin-bottom:12px" data-i18n="oStep1">1. 원하시는 옵션을 선택해 주세요</div>
 
     <button class="optmenu" data-opt="early">
       <div class="oe">🌅</div>
-      <div class="grow"><div class="ot">얼리 체크인 · 1시간 20,000원</div><div class="od">기본 입실 15시보다 앞당겨 입실</div></div>
+      <div class="grow"><div class="ot" data-i18n="oBtnEarly">얼리 체크인 · 1시간 20,000원</div><div class="od" data-i18n="oBtnEarlyD">기본 입실 15시보다 앞당겨 입실</div></div>
     </button>
 
     <button class="optmenu" data-opt="late">
       <div class="oe">🌙</div>
-      <div class="grow"><div class="ot">레이트 체크아웃 · 1시간 20,000원</div><div class="od">기본 퇴실 11시보다 늦게 퇴실</div></div>
+      <div class="grow"><div class="ot" data-i18n="oBtnLate">레이트 체크아웃 · 1시간 20,000원</div><div class="od" data-i18n="oBtnLateD">기본 퇴실 11시보다 늦게 퇴실</div></div>
     </button>
 
     <button class="optmenu best" data-opt="stay">
       <span class="besttag">BEST</span>
       <div class="oe">✨</div>
       <div class="grow">
-        <div class="ot">여유 스테이 패키지 · 30,000원</div>
-        <div class="od">가장 빠른 입실 + 12시 퇴실 · <b style="color:#9b2c2c">가장 인기 있는 선택</b></div>
+        <div class="ot" data-i18n="oBtnStay">여유 스테이 패키지 · 30,000원</div>
+        <div class="od" data-i18n="oBtnStayD">청소 완료 즉시 입실 + 12시 퇴실 · <b style="color:#9b2c2c">가장 인기 있는 선택</b></div>
       </div>
     </button>
 
+    <button class="optmenu" data-opt="guest">
+      <div class="oe">🛏️</div>
+      <div class="grow"><div class="ot" data-i18n="oBtnGuest">인원 · 침구 추가</div><div class="od" data-i18n="oBtnGuestD">1인 20,000원(침구 포함) · 침구만 10,000원</div></div>
+    </button>
+
+    <button class="optmenu" data-opt="baby">
+      <div class="oe">🍼</div>
+      <div class="grow"><div class="ot" data-i18n="oBtnBaby">아기의자 대여 · 무료</div><div class="od" data-i18n="oBtnBabyD">청소 시 객실에 미리 넣어드립니다</div></div>
+    </button>
+
     <div id="stayInfo" style="display:none; background:#f3f7f5; border:1px solid #cfe0d8; border-radius:12px; padding:14px 16px; margin-top:4px">
-      <div style="font-size:13.5px; font-weight:800; color:var(--pine); margin-bottom:7px">✨ 여유 스테이 패키지란?</div>
-      <div style="font-size:13px; line-height:1.65; word-break:keep-all">
+      <div style="font-size:13.5px; font-weight:800; color:var(--pine); margin-bottom:7px" data-i18n="oStayInfoT">✨ 여유 스테이 패키지란?</div>
+      <div style="font-size:13px; line-height:1.65; word-break:keep-all" data-i18n="oStayInfoB">
         · 청소가 완료되는 대로 <b>가장 빠른 시간에 입실</b>을 도와드립니다.<br>
         · 퇴실은 <b>12시까지</b> 1시간 늦춰 드립니다.<br>
         · 가격은 <b>30,000원</b>입니다.<br>
@@ -59,37 +107,49 @@
   </div>
 
   <div class="card" id="formCard" style="display:none">
-    <div style="font-size:14px; font-weight:800; margin-bottom:12px">2. 예약 정보를 입력해 주세요</div>
+    <div style="font-size:14px; font-weight:800; margin-bottom:12px" data-i18n="oStep2">2. 예약 정보를 입력해 주세요</div>
     <div class="field"><label for="ci" data-i18n="ciDate">체크인 날짜를 다시 한 번 확인해 주세요</label><input type="date" id="ci"></div>
-    <div class="field"><label for="co">체크아웃 날짜</label><input type="date" id="co"></div>
-    <div class="field"><label for="nm">예약자 성함</label><input type="text" id="nm" placeholder="예약자 본인 성함" autocomplete="off"></div>
+    <div class="field"><label for="co" data-i18n="oLblCo">체크아웃 날짜</label><input type="date" id="co"></div>
+    <div class="field"><label for="nm" data-i18n="oLblNm">예약자 성함</label><input type="text" id="nm" placeholder="예약자 본인 성함" data-i18n-ph="oPhNm" autocomplete="off"></div>
     <div class="field" id="hourField" style="margin-bottom:20px">
-      <label for="hour">추가 시간</label>
+      <label for="hour" data-i18n="oLblHour">추가 시간</label>
       <div class="selwrap"><select id="hour">
-        <option value="1시간">1시간 (20,000원)</option>
-        <option value="2시간">2시간 (40,000원)</option>
+        <option value="1시간" data-i18n="oH1h">1시간 (20,000원)</option>
+        <option value="2시간" data-i18n="oH2h">2시간 (40,000원)</option>
       </select></div>
     </div>
-    <button class="btn btn-primary" id="makeBtn">문의 내용 만들기</button>
+    <div class="field" id="guestField" style="display:none; margin-bottom:20px">
+      <label for="guestSel" data-i18n="oLblGuest">추가 내용</label>
+      <div class="selwrap"><select id="guestSel">
+        <option value="인원 1명 추가 (침구 1세트 포함)" data-i18n="oG1">인원 1명 추가 · 20,000원 (침구 포함)</option>
+        <option value="인원 2명 추가 (침구 2세트 포함)" data-i18n="oG2">인원 2명 추가 · 40,000원 (침구 포함)</option>
+        <option value="인원 3명 추가 (침구 3세트 포함)" data-i18n="oG3">인원 3명 추가 · 60,000원 (침구 포함)</option>
+        <option value="침구만 1세트 추가" data-i18n="oG4">침구만 1세트 · 10,000원</option>
+        <option value="침구만 2세트 추가" data-i18n="oG5">침구만 2세트 · 20,000원</option>
+      </select></div>
+    </div>
+    <button class="btn btn-primary" id="makeBtn" data-i18n="oMake">문의 내용 만들기</button>
   </div>
 
   <div class="card" id="resultCard" style="display:none">
-    <div style="font-size:14px; font-weight:800; margin-bottom:10px">3. 아래 문구를 복사해서 문의해 주세요</div>
+    <div style="font-size:14px; font-weight:800; margin-bottom:10px" data-i18n="oStep3">3. 아래 문구를 복사해서 문의해 주세요</div>
     <div class="copybox" id="copyText"></div>
-    <button class="btn btn-primary" id="copyBtn">📋 문구 복사하기</button>
-    <a class="kakao" id="kakaoBtn" href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener" style="margin-top:10px">💬 카카오톡으로 문의하기</a>
-    <p style="font-size:12.5px; color:var(--ink-soft); margin:12px 0 0; line-height:1.55; word-break:keep-all">복사한 문구를 카카오톡 채팅창에 붙여넣어 보내주시면, 사장님이 가능 여부를 확인해 답변드립니다 :)</p>
+    <button class="btn btn-primary" id="copyBtn" data-i18n="oCopy">📋 문구 복사하기</button>
+    <a class="kakao" id="kakaoBtn" href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener" style="margin-top:10px" data-i18n="kakao">💬 카카오톡으로 문의하기</a>
+    <p style="font-size:12.5px; color:var(--ink-soft); margin:12px 0 0; line-height:1.55; word-break:keep-all" data-i18n="oNote">복사한 문구를 카카오톡 채팅창에 붙여넣어 보내주시면, 사장님이 가능 여부를 확인해 답변드립니다 :)</p>
   </div>
 
-  <a class="btn btn-primary" href="index.html" style="margin-top:6px">← 처음으로</a>
+  <a class="btn btn-primary" href="index.html" style="margin-top:6px" data-i18n="oHome">← 처음으로</a>
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="app.js?v=19"></script>
+<script src="i18n.js?v=20"></script>
+<script src="app.js?v=20"></script>
 <script>
   var picked = '';
-  var LABEL = { early:'얼리 체크인', late:'레이트 체크아웃', stay:'여유 스테이 패키지' };
+  var LABEL = { early:'얼리 체크인', late:'레이트 체크아웃', stay:'여유 스테이 패키지', guest:'인원 · 침구 추가', baby:'아기의자 대여' };
+  var HOUR_OPTS = { early:1, late:1 };
 
   loadConfig(function(c){});
   document.getElementById('ci').value = todayISO();
@@ -100,7 +160,8 @@
       picked = this.getAttribute('data-opt');
       document.querySelectorAll('.optmenu').forEach(function(b){ b.classList.toggle('sel', b===btn); });
       document.getElementById('stayInfo').style.display = (picked==='stay') ? 'block' : 'none';
-      document.getElementById('hourField').style.display = (picked==='stay') ? 'none' : 'block';
+      document.getElementById('hourField').style.display = HOUR_OPTS[picked] ? 'block' : 'none';
+      document.getElementById('guestField').style.display = (picked==='guest') ? 'block' : 'none';
       document.getElementById('formCard').style.display = 'block';
       document.getElementById('resultCard').style.display = 'none';
       window.scrollTo({ top: document.getElementById('formCard').offsetTop - 20, behavior:'smooth' });
@@ -118,7 +179,11 @@
 
     var opt;
     if(picked === 'stay'){
-      opt = '여유 스테이 패키지 (입실: 가능한 빨리 / 퇴실: 12시)';
+      opt = '여유 스테이 패키지 (입실: 청소 완료 즉시 / 퇴실: 12시)';
+    } else if(picked === 'guest'){
+      opt = document.getElementById('guestSel').value;
+    } else if(picked === 'baby'){
+      opt = '아기의자 대여 (무료)';
     } else if(picked === 'early'){
       opt = '얼리 체크인 ' + document.getElementById('hour').value + ' 추가';
     } else {

@@ -104,6 +104,23 @@ body{padding-top:0}
 .wrap{padding-top:8px}
 
 /* 2줄 버튼 */
+/* 옵션 요금표 */
+.basebox{display:flex; gap:10px; margin-bottom:14px}
+.basebox .b{flex:1; background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:11px 12px; text-align:center}
+.basebox .bl{font-size:11px; color:var(--ink-soft); font-weight:700; margin-bottom:2px}
+.basebox .bv{font-size:18px; font-weight:800; color:var(--pine); letter-spacing:-.02em}
+.ptabwrap{overflow:hidden; border:1px solid var(--line); border-radius:13px; background:#fff; margin-bottom:14px}
+.ptab{width:100%; border-collapse:collapse; font-size:13.5px}
+.ptab th{background:var(--pine); color:#fff; font-weight:800; font-size:11.5px; letter-spacing:.04em; padding:9px 12px; text-align:left}
+.ptab th:last-child,.ptab td:last-child{text-align:right; white-space:nowrap}
+.ptab td{border-bottom:1px solid var(--line); padding:12px; vertical-align:top; word-break:keep-all}
+.ptab tr:last-child td{border-bottom:none}
+.ptab .pn{font-weight:800; color:var(--ink); font-size:13.5px}
+.ptab .pt{font-size:12px; color:var(--ink-soft); margin-top:3px; line-height:1.45}
+.ptab .pp{font-weight:800; color:var(--pine); font-size:14px}
+.ptab .pps{display:block; font-size:11px; color:var(--ink-soft); font-weight:700; margin-top:2px}
+.ptab tr.hot td{background:#fdf3e2}
+.ptab tr.hot .pp{color:#9b2c2c}
 .btn-2line{flex-direction:column; gap:3px; padding:14px 12px; line-height:1.35}
 .btn-2line .l1{font-size:15.5px; font-weight:800}
 .btn-2line .l2{font-size:13px; font-weight:600; opacity:.78}
