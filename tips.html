@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>이용 Tip · 홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=18">
+<link rel="stylesheet" href="app.css?v=19">
 <style>
   .acc{background:var(--card); border:1px solid var(--line); border-radius:14px; margin-bottom:10px; overflow:hidden}
   .acc.open{border-color:var(--pine)}
@@ -94,6 +94,21 @@
       <p style="margin:0">다 쓰신 수건은 <b>1층 커튼 뒤 수건함</b>에 쏙 넣어주시면 됩니다!</p>
       <img id="imgAmenity" alt="어메니티 위치 안내" style="display:none">
       <p style="margin:12px 0 0; color:var(--ink-soft); font-size:13px">머무시면서 더 필요한 물품이 있다면 언제든 편하게 알려주세요 😁</p>
+    </div>
+  </div>
+
+  <!-- 3.5 인원 · 침구 추가 -->
+  <div class="acc" id="a5">
+    <button class="acch" data-t="a5">
+      <div class="ae">🛏️</div>
+      <div class="grow"><div class="at" data-i18n="tip5T">인원 · 침구 추가</div><div class="ad" data-i18n="tip5D">예약 인원보다 늘어날 때</div></div>
+      <div class="av">▾</div>
+    </button>
+    <div class="accb">
+      <p style="margin:0 0 10px" data-i18n="tip5P1"><b>인원이 예약보다 늘어나실 경우, 입실 전에 미리 알려만 주시면 됩니다.</b> 현장에서 따로 처리하실 일은 없어요 😊</p>
+      <p style="margin:0 0 10px" data-i18n="tip5P2">추가 인원은 <b>1인당 20,000원</b>이며, <b>침구 한 세트가 함께 제공</b>됩니다.</p>
+      <p style="margin:0 0 10px" data-i18n="tip5P3">인원 추가 없이 <b>침구만 더 필요하신 경우</b>에는 <b>1세트 10,000원</b>으로 준비해 드립니다.</p>
+      <p style="margin:0; color:var(--ink-soft); font-size:13px" data-i18n="tip5P4">말씀해 주시지 않은 상태에서 인원이 늘어나면 안전·보험 문제가 생길 수 있어, 번거로우시더라도 꼭 미리 알려주세요 🙏 아래 카카오톡으로 한 줄 남겨주시면 됩니다.</p>
     </div>
   </div>
 
@@ -192,8 +207,8 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="app.js?v=18"></script>
-<script src="i18n.js?v=18"></script>
+<script src="app.js?v=19"></script>
+<script src="i18n.js?v=19"></script>
 <script>
   document.querySelectorAll('.acch').forEach(function(btn){
     btn.addEventListener('click', function(){
