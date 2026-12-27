@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=21">
+<link rel="stylesheet" href="app.css?v=22">
 <style>
   body{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 18px 48px}
   .item{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line);
@@ -51,10 +51,35 @@
     <p class="lead" data-i18n="homeLead">주차 · 짐 보관 · 퇴실까지<br>필요한 안내를 한 곳에서 도와드립니다.</p>
   </header>
 
-  <div class="wifi">
-    <div class="wt" data-i18n="wifiT">📶 와이파이</div>
-    <div class="wn">FREE <span id="wfRoom" data-i18n="wifiRoom">객실번호</span><small data-i18n="wifiSub">비밀번호 없이 바로 연결됩니다</small></div>
-    <p class="wd" data-i18n="wifiD">와이파이 목록에서 <b>FREE + 내 객실번호</b> 가 붙은 이름을 선택해 주세요.<br>예) 203호 → <b>FREE 203</b></p>
+  <div class="flowbox">
+    <div class="flowh" data-i18n="flowH">🧭 처음 오셨나요? 이용 흐름 한눈에</div>
+    <div class="flowsub" data-i18n="flowSub">입실부터 퇴실까지 3단계로 정리했어요. 탭을 눌러보세요.</div>
+    <div class="flowtabs">
+      <button class="flowtab on" data-f="0"><span class="fti">🪪</span><span class="ftl" data-i18n="flowT1">입실</span></button>
+      <button class="flowtab" data-f="1"><span class="fti">🏠</span><span class="ftl" data-i18n="flowT2">이용</span></button>
+      <button class="flowtab" data-f="2"><span class="fti">🚪</span><span class="ftl" data-i18n="flowT3">퇴실</span></button>
+    </div>
+    <div class="flowstage">
+      <div class="flowpane on" data-p="0">
+        <div class="flowstep"><div class="fn">1</div><div class="fx" data-i18n="flowA1">건물 앞 <b>이중주차 4대</b>까지 무료예요. <b>전면주차로 스토퍼까지</b> 넣어주세요. → <a href="parking.html">주차 등록하기</a></div></div>
+        <div class="flowstep"><div class="fn">2</div><div class="fx" data-i18n="flowA2">키오스크에서 <b>[예약 체크인]</b> → 예약번호 또는 예약자명 입력</div></div>
+        <div class="flowstep"><div class="fn">3</div><div class="fx" data-i18n="flowA3"><b>신분증 인증</b> 후 객실키 수령. PASS 앱은 인증이 안 돼요. → <a href="checkin.html">준비물 확인</a></div></div>
+        <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowA4">입실 전에 짐만 맡기실 수도 있어요. → <a href="baggage.html">짐 보관</a></div></div>
+      </div>
+      <div class="flowpane" data-p="1">
+        <div class="flowstep"><div class="fn">1</div><div class="fx" data-i18n="flowB1">와이파이는 <b>비밀번호가 없어요.</b> 목록에서 <b>FREE + 내 객실번호</b>를 선택하세요. 예) 203호 → <b>FREE 203</b></div></div>
+        <div class="flowstep"><div class="fn">2</div><div class="fx" data-i18n="flowB2">도어락 · 세탁실 · 어메니티 위치는 여기에 다 있어요. → <a href="tips.html">이용 Tip 보기</a></div></div>
+        <div class="flowstep"><div class="fn">3</div><div class="fx" data-i18n="flowB3">쓰레기는 <b>정해진 곳에</b> 버려주세요. → <a href="trash.html">배출 안내</a></div></div>
+        <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowB4">더 머물고 싶으시면 <b>레이트 체크아웃</b>도 가능해요. → <a href="option.html">추가 옵션 · 요금</a></div></div>
+      </div>
+      <div class="flowpane" data-p="2">
+        <div class="flowstep"><div class="fn">1</div><div class="fx" data-i18n="flowC1">퇴실은 <b>오전 11시</b>까지예요.</div></div>
+        <div class="flowstep"><div class="fn">2</div><div class="fx" data-i18n="flowC2">키오스크에서 <b>[퇴실] 버튼</b>을 누르고 <b>객실키를 반납</b>해 주세요. 반납해야 퇴실 처리가 됩니다.</div></div>
+        <div class="flowstep"><div class="fn">3</div><div class="fx" data-i18n="flowC3">앱에서도 퇴실 알림을 보내주시면 청소가 빨라져요. → <a href="checkout.html">퇴실하기</a></div></div>
+        <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowC4">퇴실 후에도 짐을 맡길 수 있어요. → <a href="baggage.html">짐 보관</a></div></div>
+      </div>
+    </div>
+    <div class="flowbar"><i id="flowBar"></i></div>
   </div>
 
   <a class="item" href="checkin.html">
@@ -167,8 +192,8 @@
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=21"></script>
-<script src="i18n.js?v=21"></script>
+<script src="app.js?v=22"></script>
+<script src="i18n.js?v=22"></script>
 <script>
   loadConfig(function(c){
     if(c.placeName) document.getElementById('title').textContent = c.placeName;
@@ -177,6 +202,18 @@
       var a=document.getElementById('mWay'); a.href=w; a.style.display='flex';
     }
   });
+</script>
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.flowtab'), panes=document.querySelectorAll('.flowpane'), bar=document.getElementById('flowBar');
+  if(!tabs.length) return;
+  function go(i){
+    tabs.forEach(function(t,k){ t.classList.toggle('on', k===i); });
+    panes.forEach(function(p,k){ p.classList.toggle('on', k===i); });
+    if(bar) bar.style.transform='translateX('+(i*100)+'%)';
+  }
+  tabs.forEach(function(t,i){ t.addEventListener('click', function(){ go(i); }); });
+})();
 </script>
 </body>
 </html>

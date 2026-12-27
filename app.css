@@ -124,3 +124,31 @@ body{padding-top:0}
 .btn-2line{flex-direction:column; gap:3px; padding:14px 12px; line-height:1.35}
 .btn-2line .l1{font-size:15.5px; font-weight:800}
 .btn-2line .l2{font-size:13px; font-weight:600; opacity:.78}
+
+/* ===== 이용 흐름 안내 (입실 → 이용 → 퇴실) ===== */
+.flowbox{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 15px 14px; margin-bottom:16px; box-shadow:0 2px 10px rgba(26,47,38,.05)}
+.flowh{font-size:14.5px; font-weight:800; color:var(--ink); margin-bottom:3px; letter-spacing:-.01em}
+.flowsub{font-size:12px; color:var(--ink-soft); margin-bottom:13px}
+.flowtabs{display:flex; gap:6px; margin-bottom:14px}
+.flowtab{flex:1; border:1px solid var(--line); background:var(--paper); border-radius:10px; padding:9px 4px; cursor:pointer; font-family:inherit; text-align:center; transition:all .18s ease}
+.flowtab .fti{font-size:17px; line-height:1.1; display:block; margin-bottom:3px}
+.flowtab .ftl{font-size:11.5px; font-weight:800; color:var(--ink-soft); letter-spacing:-.01em}
+.flowtab.on{background:var(--pine); border-color:var(--pine); transform:translateY(-1px)}
+.flowtab.on .ftl{color:#fff}
+.flowstage{position:relative; min-height:150px}
+.flowpane{display:none}
+.flowpane.on{display:block; animation:fpIn .28s ease both}
+@keyframes fpIn{from{opacity:0; transform:translateY(6px)}to{opacity:1; transform:none}}
+.flowstep{display:flex; gap:11px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--line); opacity:0; animation:fsIn .32s ease forwards}
+.flowpane.on .flowstep:nth-child(1){animation-delay:.04s}
+.flowpane.on .flowstep:nth-child(2){animation-delay:.12s}
+.flowpane.on .flowstep:nth-child(3){animation-delay:.20s}
+.flowpane.on .flowstep:nth-child(4){animation-delay:.28s}
+@keyframes fsIn{from{opacity:0; transform:translateX(-8px)}to{opacity:1; transform:none}}
+.flowstep:last-child{border-bottom:none; padding-bottom:2px}
+.flowstep .fn{flex:0 0 23px; height:23px; border-radius:50%; background:var(--pine); color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; margin-top:1px}
+.flowstep .fx{flex:1; font-size:13px; line-height:1.55; color:var(--ink); word-break:keep-all}
+.flowstep .fx b{color:var(--pine)}
+.flowstep .fx a{color:var(--pine); font-weight:800; text-decoration:underline; text-underline-offset:2px}
+.flowbar{height:3px; background:var(--line); border-radius:2px; margin-top:12px; overflow:hidden}
+.flowbar i{display:block; height:100%; width:33.33%; background:var(--pine); border-radius:2px; transition:transform .3s ease; transform:translateX(0)}

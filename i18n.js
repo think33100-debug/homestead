@@ -2,6 +2,25 @@
    HTML 요소에 data-i18n="키" 를 넣으면 자동 치환됩니다. */
 var I18N = {
   ko: {
+
+    // === 이용 흐름 안내 (2026-12 추가) ===
+    flowH:'🧭 처음 오셨나요? 이용 흐름 한눈에',
+    flowSub:'입실부터 퇴실까지 3단계로 정리했어요. 탭을 눌러보세요.',
+    flowT1:'입실',
+    flowT2:'이용',
+    flowT3:'퇴실',
+    flowA1:'건물 앞 <b>이중주차 4대</b>까지 무료예요. <b>전면주차로 스토퍼까지</b> 넣어주세요. → <a href="parking.html">주차 등록하기</a>',
+    flowA2:'키오스크에서 <b>[예약 체크인]</b> → 예약번호 또는 예약자명 입력',
+    flowA3:'<b>신분증 인증</b> 후 객실키 수령. PASS 앱은 인증이 안 돼요. → <a href="checkin.html">준비물 확인</a>',
+    flowA4:'입실 전에 짐만 맡기실 수도 있어요. → <a href="baggage.html">짐 보관</a>',
+    flowB1:'와이파이는 <b>비밀번호가 없어요.</b> 목록에서 <b>FREE + 내 객실번호</b>를 선택하세요. 예) 203호 → <b>FREE 203</b>',
+    flowB2:'도어락 · 세탁실 · 어메니티 위치는 여기에 다 있어요. → <a href="tips.html">이용 Tip 보기</a>',
+    flowB3:'쓰레기는 <b>정해진 곳에</b> 버려주세요. → <a href="trash.html">배출 안내</a>',
+    flowB4:'더 머물고 싶으시면 <b>레이트 체크아웃</b>도 가능해요. → <a href="option.html">추가 옵션 · 요금</a>',
+    flowC1:'퇴실은 <b>오전 11시</b>까지예요.',
+    flowC2:'키오스크에서 <b>[퇴실] 버튼</b>을 누르고 <b>객실키를 반납</b>해 주세요. 반납해야 퇴실 처리가 됩니다.',
+    flowC3:'앱에서도 퇴실 알림을 보내주시면 청소가 빨라져요. → <a href="checkout.html">퇴실하기</a>',
+    flowC4:'퇴실 후에도 짐을 맡길 수 있어요. → <a href="baggage.html">짐 보관</a>',
     mPbT:'주차장 리뷰 이벤트 신청', mPbD:'동대구역3유료주차장 영수증 + 리뷰 = 50% 페이백',
 
     // === 일행 분리 입실 (2026-12 추가) ===
@@ -214,6 +233,25 @@ var I18N = {
   },
 
   en: {
+
+    // === 이용 흐름 안내 (2026-12 추가) ===
+    flowH:'🧭 First time here? The whole stay at a glance',
+    flowSub:'Check-in to check-out in three steps. Tap a tab.',
+    flowT1:'Check-in',
+    flowT2:'Your stay',
+    flowT3:'Check-out',
+    flowA1:'Parking in front of the building is free for up to <b>4 cars, double-parked</b>. Please pull in <b>front-first, all the way to the stopper</b>. → <a href="parking.html">Register your car</a>',
+    flowA2:'At the kiosk tap <b>[예약 체크인]</b> (Booking check-in) → enter your booking number or the name on the booking',
+    flowA3:'<b>Verify your ID</b>, then take your room key. The PASS app does not work. → <a href="checkin.html">What to bring</a>',
+    flowA4:'You can drop off bags before check-in. → <a href="baggage.html">Luggage storage</a>',
+    flowB1:'The Wi-Fi has <b>no password.</b> Pick <b>FREE + your room number</b> from the list. e.g. room 203 → <b>FREE 203</b>',
+    flowB2:'Door lock, laundry room and amenities are all explained here. → <a href="tips.html">Stay tips</a>',
+    flowB3:'Please put rubbish <b>in the right place</b>. → <a href="trash.html">Rubbish guide</a>',
+    flowB4:'Want to stay longer? <b>Late check-out</b> is available. → <a href="option.html">Options & prices</a>',
+    flowC1:'Check-out is by <b>11 AM</b>.',
+    flowC2:'Press <b>[퇴실]</b> (Check out) at the kiosk and <b>return the room key</b>. Check-out is not complete until the key is returned.',
+    flowC3:'Letting us know here too means cleaning can start sooner. → <a href="checkout.html">Tell us you have left</a>',
+    flowC4:'You can still leave bags with us after check-out. → <a href="baggage.html">Luggage storage</a>',
     mPbT:'Parking Review Event', mPbD:'Receipt from Dongdaegu Stn. Paid Lot 3 + a review = 50% back',
 
     // === 일행 분리 입실 (2026-12 추가) ===
@@ -420,6 +458,25 @@ var I18N = {
   },
 
   ja: {
+
+    // === 이용 흐름 안내 (2026-12 추가) ===
+    flowH:'🧭 初めてのご利用ですか？ご利用の流れ',
+    flowSub:'ご入室からご退室まで3ステップ。タブを押してみてください。',
+    flowT1:'入室',
+    flowT2:'ご利用',
+    flowT3:'退室',
+    flowA1:'建物前に<b>二重駐車で4台</b>まで無料です。<b>前向き駐車でストッパーまで</b>お入れください。 → <a href="parking.html">駐車登録する</a>',
+    flowA2:'キオスクで<b>[예약 체크인]</b>（予約チェックイン）→ 予約番号またはご予約者名を入力',
+    flowA3:'<b>身分証の認証</b>後、客室キーをお受け取りください。PASSアプリは認証できません。 → <a href="checkin.html">持ち物を確認</a>',
+    flowA4:'ご入室前にお荷物だけお預けいただけます。 → <a href="baggage.html">荷物預かり</a>',
+    flowB1:'Wi-Fiは<b>パスワードがありません。</b>一覧から<b>FREE + 客室番号</b>をお選びください。例）203号 → <b>FREE 203</b>',
+    flowB2:'ドアロック・ランドリー・アメニティの場所はこちらに。 → <a href="tips.html">ご利用Tipを見る</a>',
+    flowB3:'ゴミは<b>決められた場所に</b>お出しください。 → <a href="trash.html">ゴミ出し案内</a>',
+    flowB4:'もう少し滞在されたい方は<b>レイトチェックアウト</b>もどうぞ。 → <a href="option.html">追加オプション・料金</a>',
+    flowC1:'ご退室は<b>午前11時</b>までです。',
+    flowC2:'キオスクで<b>[퇴실]</b>（退室）ボタンを押し、<b>客室キーをご返却</b>ください。ご返却まで退室処理は完了しません。',
+    flowC3:'こちらでもご退室をお知らせいただくと清掃が早く始められます。 → <a href="checkout.html">退室する</a>',
+    flowC4:'ご退室後もお荷物をお預かりできます。 → <a href="baggage.html">荷物預かり</a>',
     mPbT:'駐車場レビューイベント申込', mPbD:'東大邱駅第3有料駐車場の領収書＋レビュー＝50%キャッシュバック',
 
     // === 일행 분리 입실 (2026-12 추가) ===
@@ -626,6 +683,25 @@ var I18N = {
   },
 
   zh: {
+
+    // === 이용 흐름 안내 (2026-12 추가) ===
+    flowH:'🧭 第一次入住？使用流程一览',
+    flowSub:'从入住到退房分3步。点击标签查看。',
+    flowT1:'入住',
+    flowT2:'使用',
+    flowT3:'退房',
+    flowA1:'楼前可<b>双排停车4辆</b>，免费。请<b>车头朝前停到挡车器</b>。 → <a href="parking.html">登记车辆</a>',
+    flowA2:'在自助机点击<b>[예약 체크인]</b>（预约入住）→ 输入预订号或预订人姓名',
+    flowA3:'<b>证件认证</b>后领取客房钥匙。PASS应用无法认证。 → <a href="checkin.html">确认所需物品</a>',
+    flowA4:'入住前也可先寄存行李。 → <a href="baggage.html">行李寄存</a>',
+    flowB1:'Wi-Fi<b>没有密码。</b>请在列表中选择<b>FREE + 您的房号</b>。例）203号 → <b>FREE 203</b>',
+    flowB2:'门锁、洗衣房、洗漱用品位置都在这里。 → <a href="tips.html">查看使用Tip</a>',
+    flowB3:'垃圾请<b>投放到指定位置</b>。 → <a href="trash.html">垃圾投放指南</a>',
+    flowB4:'想多住一会儿？还可以<b>延迟退房</b>。 → <a href="option.html">附加选项·价格</a>',
+    flowC1:'退房时间为<b>上午11点</b>前。',
+    flowC2:'请在自助机点击<b>[퇴실]</b>（退房）按钮并<b>归还客房钥匙</b>。未归还则退房未完成。',
+    flowC3:'在这里也告知我们，清洁可以更快开始。 → <a href="checkout.html">办理退房</a>',
+    flowC4:'退房后仍可寄存行李。 → <a href="baggage.html">行李寄存</a>',
     mPbT:'停车场评价活动申请', mPbD:'东大邱站第3收费停车场收据＋评价＝返还50%',
 
     // === 일행 분리 입실 (2026-12 추가) ===
