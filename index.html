@@ -2,9 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=22">
+<link rel="stylesheet" href="app.css?v=23">
 <style>
   body{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 18px 48px}
   .item{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line);
@@ -186,14 +186,18 @@
       <summary><span class="rank">8</span><span data-i18n="faqQ8">일행이 따로 도착해요 / 한 명이 늦게 와요</span></summary>
       <div class="fa" data-i18n="faqA8">먼저 오신 분들끼리 <b>먼저 도착한 인원수로</b> 체크인하고 입실하시면 됩니다. (예: 4명 예약 · 3명 먼저 도착 → <b>3명</b>으로 인증 후 입실)<br>늦게 오시는 분은 키오스크를 다시 이용하지 않으셔도 되고, 일행분께 객실키를 받으시면 돼요. 대신 그분의 <b>신분증 사진(주민번호 뒷자리는 가려서)</b>을 카카오톡 채널로 보내주시면 됩니다.<br>→ <a href="checkin.html">셀프 체크인 안내 보기</a></div>
     </details>
+    <details>
+      <summary><span class="rank">9</span><span data-i18n="faqQ9">차를 빼야 하는데 앞차가 막고 있어요</span></summary>
+      <div class="fa" data-i18n="faqA9">이중주차라 생길 수 있는 상황이에요.<br><b>1.</b> 앞차 유리창에 적힌 <b>연락처로 전화</b>해서 차를 빼달라고 부탁해 주세요. 보통 이게 가장 빠릅니다.<br><b>2.</b> 전화하기 어려우시면 아래 <b>카카오톡으로 그 차량번호</b>를 보내주세요. 저희가 대신 연락드립니다.<br><b>3.</b> <b>연락처가 안 붙어 있는 차</b>여도 괜찮아요. 차량번호만 알려주시면 확인해서 연락드릴게요.<br>→ <a href="parking.html">주차 등록 · 현황 보기</a></div>
+    </details>
   </div>
 
   <a class="kakao" href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener" style="margin-top:6px" data-i18n="kakao">💬 카카오톡으로 문의하기</a>
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=22"></script>
-<script src="i18n.js?v=22"></script>
+<script src="app.js?v=23"></script>
+<script src="i18n.js?v=23"></script>
 <script>
   loadConfig(function(c){
     if(c.placeName) document.getElementById('title').textContent = c.placeName;

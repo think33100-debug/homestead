@@ -152,3 +152,15 @@ body{padding-top:0}
 .flowstep .fx a{color:var(--pine); font-weight:800; text-decoration:underline; text-underline-offset:2px}
 .flowbar{height:3px; background:var(--line); border-radius:2px; margin-top:12px; overflow:hidden}
 .flowbar i{display:block; height:100%; width:33.33%; background:var(--pine); border-radius:2px; transition:transform .3s ease; transform:translateX(0)}
+
+/* ===== 요청 중 덮개 (중복 탭 방지) ===== */
+#hsBusy{position:fixed; inset:0; background:rgba(26,47,38,.34); display:none; align-items:center; justify-content:center; z-index:200; -webkit-backdrop-filter:blur(1.5px); backdrop-filter:blur(1.5px)}
+#hsBusy.on{display:flex}
+#hsBusy .hsb-box{background:#fff; border-radius:16px; padding:22px 26px; text-align:center; box-shadow:0 8px 30px rgba(0,0,0,.18)}
+#hsBusy .hsb-sp{width:30px; height:30px; margin:0 auto 10px; border:3px solid var(--line); border-top-color:var(--pine); border-radius:50%; animation:hsbSpin .8s linear infinite}
+@keyframes hsbSpin{to{transform:rotate(360deg)}}
+#hsBusy .hsb-tx{font-size:13.5px; font-weight:700; color:var(--ink)}
+
+/* 탭 영역 최소 44px — 카카오톡 인앱 브라우저 대응 */
+.langbtn{min-height:44px; padding-left:14px; padding-right:14px}
+button, .btn, .item, .optmenu, .flowtab, summary{touch-action:manipulation}

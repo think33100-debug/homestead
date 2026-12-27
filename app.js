@@ -5,13 +5,62 @@ var API_URL = 'https://script.google.com/macros/s/AKfycbxYXqfZ3h6yy8M55BU7xiQAri
 
 var CFG = {};
 
-function api(action, data) {
-  return fetch(API_URL, {
+/* 요청 중 화면 덮개 — 카카오톡 인앱 브라우저처럼 느린 환경에서
+   "버튼을 눌렀는데 아무 반응이 없다 → 또 누른다 → 중복 요청" 을 막습니다. */
+function busyShow() {
+  var o = document.getElementById('hsBusy');
+  if (!o) {
+    o = document.createElement('div');
+    o.id = 'hsBusy';
+    o.innerHTML = '<div class="hsb-box"><div class="hsb-sp"></div><div class="hsb-tx">처리 중입니다…</div></div>';
+    document.body.appendChild(o);
+  }
+  o.className = 'on';
+}
+function busyHide() {
+  var o = document.getElementById('hsBusy');
+  if (o) o.className = '';
+}
+
+function api(action, data, opts) {
+  opts = opts || {};
+  if (!opts.silent) busyShow();
+
+  var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, opts.timeout || 25000);
+
+  var init = {
     method: 'POST',
     // text/plain → 브라우저 사전요청(preflight) 회피
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ action: action, data: data || {} })
-  }).then(function (r) { return r.json(); });
+  };
+  if (ctl) init.signal = ctl.signal;
+
+  return fetch(API_URL, init)
+    .then(function (r) {
+      return r.text().then(function (t) {
+        try {
+          return JSON.parse(t);
+        } catch (e) {
+          throw new Error('BAD_JSON');
+        }
+      });
+    })
+    .then(function (j) {
+      clearTimeout(timer);
+      if (!opts.silent) busyHide();
+      return j;
+    })
+    .catch(function (e) {
+      clearTimeout(timer);
+      if (!opts.silent) busyHide();
+      var msg = '통신에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+      if (e && (e.name === 'AbortError')) msg = '응답이 너무 늦습니다. 네트워크 확인 후 다시 눌러주세요.';
+      else if (e && e.message === 'BAD_JSON') msg = '서버 응답을 읽지 못했습니다. 새로고침 후 다시 시도해 주세요.';
+      if (!opts.silent) toast(msg);
+      throw e;
+    });
 }
 
 function toast(msg, ok) {
@@ -83,7 +132,7 @@ function markCheckinField(id, labelText) {
 
 // 공통 설정 로드 (로고 / 전화 / 객실 목록 등)
 function loadConfig(cb) {
-  api('config').then(function (c) {
+  api('config', {}, {silent:true}).then(function (c) {
     CFG = c || {};
     var lg = document.querySelector('img.logo');
     if (lg && CFG.logoUrl && CFG.logoUrl.indexOf('http') === 0) { lg.src = CFG.logoUrl; lg.style.display = 'block'; }

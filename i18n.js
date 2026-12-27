@@ -3,6 +3,9 @@
 var I18N = {
   ko: {
 
+    faqQ9:'차를 빼야 하는데 앞차가 막고 있어요',
+    faqA9:'이중주차라 생길 수 있는 상황이에요.<br><b>1.</b> 앞차 유리창에 적힌 <b>연락처로 전화</b>해서 차를 빼달라고 부탁해 주세요. 보통 이게 가장 빠릅니다.<br><b>2.</b> 전화하기 어려우시면 아래 <b>카카오톡으로 그 차량번호</b>를 보내주세요. 저희가 대신 연락드립니다.<br><b>3.</b> <b>연락처가 안 붙어 있는 차</b>여도 괜찮아요. 차량번호만 알려주시면 확인해서 연락드릴게요.<br>→ <a href="parking.html">주차 등록 · 현황 보기</a>',
+
     // === 이용 흐름 안내 (2026-12 추가) ===
     flowH:'🧭 처음 오셨나요? 이용 흐름 한눈에',
     flowSub:'입실부터 퇴실까지 3단계로 정리했어요. 탭을 눌러보세요.',
@@ -234,6 +237,9 @@ var I18N = {
 
   en: {
 
+    faqQ9:'A car is blocking mine and I need to leave',
+    faqA9:'This can happen with double parking.<br><b>1.</b> <b>Call the number on the other car\'s windscreen</b> and ask them to move it. This is usually fastest.<br><b>2.</b> If calling is difficult, send us <b>that car\'s plate number on KakaoTalk</b> and we will contact them for you.<br><b>3.</b> <b>Even if no number is displayed</b>, just send us the plate number and we will find them and call.<br>→ <a href="parking.html">Parking registration & status</a>',
+
     // === 이용 흐름 안내 (2026-12 추가) ===
     flowH:'🧭 First time here? The whole stay at a glance',
     flowSub:'Check-in to check-out in three steps. Tap a tab.',
@@ -459,6 +465,9 @@ var I18N = {
 
   ja: {
 
+    faqQ9:'車を出したいのに前の車が塞いでいます',
+    faqA9:'二重駐車のため起こりうる状況です。<br><b>1.</b> 前の車のフロントガラスに書かれた<b>連絡先にお電話</b>し、移動をお願いしてください。これが一番早いです。<br><b>2.</b> お電話が難しい場合は、下のカカオトークへ<b>その車のナンバー</b>をお送りください。当方から代わりに連絡いたします。<br><b>3.</b> <b>連絡先が貼られていない車</b>でも大丈夫です。ナンバーだけお知らせいただければ確認してご連絡します。<br>→ <a href="parking.html">駐車登録・状況を見る</a>',
+
     // === 이용 흐름 안내 (2026-12 추가) ===
     flowH:'🧭 初めてのご利用ですか？ご利用の流れ',
     flowSub:'ご入室からご退室まで3ステップ。タブを押してみてください。',
@@ -683,6 +692,9 @@ var I18N = {
   },
 
   zh: {
+
+    faqQ9:'我要出车，但前面的车挡住了',
+    faqA9:'双排停车时可能会遇到这种情况。<br><b>1.</b> 请拨打前车挡风玻璃上<b>留的电话</b>，请对方挪车。通常这样最快。<br><b>2.</b> 若不便打电话，请将<b>该车车牌号</b>通过下方KakaoTalk发给我们，我们代为联系。<br><b>3.</b> <b>即使车上没有留电话</b>也没关系，只要告知车牌号，我们会查到并联系对方。<br>→ <a href="parking.html">停车登记·查看状况</a>',
 
     // === 이용 흐름 안내 (2026-12 추가) ===
     flowH:'🧭 第一次入住？使用流程一览',
