@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=20">
+<link rel="stylesheet" href="app.css?v=21">
 <style>
   body{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 18px 48px}
   .item{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line);
@@ -157,14 +157,18 @@
       <div class="fa" data-i18n="faqA7">네, <b>입실 전에 미리 알려만 주시면</b> 됩니다. 추가 인원은 <b>1인당 20,000원</b>이고 <b>침구 한 세트가 포함</b>돼요. 침구만 더 필요하시면 <b>1세트 10,000원</b>입니다.<br>
       → <a href="tips.html">이용 Tip에서 자세히 보기</a></div>
     </details>
+    <details>
+      <summary><span class="rank">8</span><span data-i18n="faqQ8">일행이 따로 도착해요 / 한 명이 늦게 와요</span></summary>
+      <div class="fa" data-i18n="faqA8">먼저 오신 분들끼리 <b>먼저 도착한 인원수로</b> 체크인하고 입실하시면 됩니다. (예: 4명 예약 · 3명 먼저 도착 → <b>3명</b>으로 인증 후 입실)<br>늦게 오시는 분은 키오스크를 다시 이용하지 않으셔도 되고, 일행분께 객실키를 받으시면 돼요. 대신 그분의 <b>신분증 사진(주민번호 뒷자리는 가려서)</b>을 카카오톡 채널로 보내주시면 됩니다.<br>→ <a href="checkin.html">셀프 체크인 안내 보기</a></div>
+    </details>
   </div>
 
   <a class="kakao" href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener" style="margin-top:6px" data-i18n="kakao">💬 카카오톡으로 문의하기</a>
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=20"></script>
-<script src="i18n.js?v=20"></script>
+<script src="app.js?v=21"></script>
+<script src="i18n.js?v=21"></script>
 <script>
   loadConfig(function(c){
     if(c.placeName) document.getElementById('title').textContent = c.placeName;

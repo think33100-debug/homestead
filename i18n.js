@@ -2,6 +2,16 @@
    HTML 요소에 data-i18n="키" 를 넣으면 자동 치환됩니다. */
 var I18N = {
   ko: {
+    mPbT:'주차장 리뷰 이벤트 신청', mPbD:'동대구역3유료주차장 영수증 + 리뷰 = 50% 페이백',
+
+    // === 일행 분리 입실 (2026-12 추가) ===
+    ciLateT:'👥 일행이 따로 도착해요',
+    ciLate1:'먼저 도착하신 분들끼리 <b>먼저 오신 인원수로</b> 체크인하고 입실하시면 됩니다.<br>예) 4명 예약 · 3명 먼저 도착 → 키오스크에서 <b>3명</b>으로 인증 후 입실',
+    ciLate2:'늦게 오시는 분은 <b>키오스크를 다시 이용하지 않으셔도 됩니다.</b> 먼저 입실하신 일행분께 객실키를 받으시면 돼요.',
+    ciLate3:'대신 늦게 오시는 분의 <b>신분증 사진</b>을 아래 카카오톡 채널로 보내주세요. 안전한 투숙을 위해 투숙객 전원의 신원 확인이 필요합니다.',
+    ciLateEnd:'📸 보내주실 때 <b>주민등록번호 뒷자리는 꼭 가려서</b> 촬영해 주세요. 이름과 생년월일 앞부분만 보이면 충분합니다. 새벽에 도착하셔도 괜찮습니다.',
+    faqQ8:'일행이 따로 도착해요 / 한 명이 늦게 와요',
+    faqA8:'먼저 오신 분들끼리 <b>먼저 도착한 인원수로</b> 체크인하고 입실하시면 됩니다. (예: 4명 예약 · 3명 먼저 도착 → <b>3명</b>으로 인증 후 입실)<br>늦게 오시는 분은 키오스크를 다시 이용하지 않으셔도 되고, 일행분께 객실키를 받으시면 돼요. 대신 그분의 <b>신분증 사진(주민번호 뒷자리는 가려서)</b>을 카카오톡 채널로 보내주시면 됩니다.<br>→ <a href="checkin.html">셀프 체크인 안내 보기</a>',
 
     // === 추가 옵션 페이지 (2026-12 추가) ===
     oH1:'추가 옵션 신청 · 요금 안내',
@@ -204,6 +214,16 @@ var I18N = {
   },
 
   en: {
+    mPbT:'Parking Review Event', mPbD:'Receipt from Dongdaegu Stn. Paid Lot 3 + a review = 50% back',
+
+    // === 일행 분리 입실 (2026-12 추가) ===
+    ciLateT:'👥 Arriving separately from your group',
+    ciLate1:'Whoever arrives first can check in for <b>the number of people actually there</b>.<br>e.g. booked for 4, 3 arrive first → verify for <b>3 people</b> at the kiosk and go in.',
+    ciLate2:'The person arriving later <b>does not need to use the kiosk again.</b> Just get the room key from the friends who checked in first.',
+    ciLate3:'Instead, please send a <b>photo of that person\'s ID</b> to our KakaoTalk channel below. We are required to verify every guest staying in the room.',
+    ciLateEnd:'📸 Please <b>cover the last digits of the ID number</b> when you photograph it. The name and the first part of the date of birth are enough. Arriving late at night is fine.',
+    faqQ8:'Part of my group arrives later. What do we do?',
+    faqA8:'Whoever arrives first checks in for <b>the number of people actually there</b> (booked for 4, 3 arrive first → verify for <b>3</b> and go in).<br>The late arrival does not need the kiosk — just get the room key from the others. Please send us a <b>photo of their ID (with the last digits of the ID number covered)</b> via our KakaoTalk channel.<br>→ <a href="checkin.html">See the self check-in guide</a>',
 
     // === 추가 옵션 페이지 (2026-12 추가) ===
     oH1:'Add-on Options · Price List',
@@ -400,6 +420,16 @@ var I18N = {
   },
 
   ja: {
+    mPbT:'駐車場レビューイベント申込', mPbD:'東大邱駅第3有料駐車場の領収書＋レビュー＝50%キャッシュバック',
+
+    // === 일행 분리 입실 (2026-12 추가) ===
+    ciLateT:'👥 お連れさまが別々に到着される場合',
+    ciLate1:'先に到着された方だけで、<b>実際にいらっしゃる人数で</b>チェックインしてご入室ください。<br>例）4名でご予約・3名が先に到着 → キオスクで<b>3名</b>として認証しご入室',
+    ciLate2:'遅れて来られる方は<b>キオスクを再度ご利用いただく必要はありません。</b>先に入室されたお連れさまから客室キーをお受け取りください。',
+    ciLate3:'代わりに、遅れて来られる方の<b>身分証のお写真</b>を下のカカオトークチャンネルへお送りください。安全なご宿泊のため、ご宿泊者全員の本人確認が必要です。',
+    ciLateEnd:'📸 お送りの際は<b>住民登録番号の下桁を必ず隠して</b>撮影してください。お名前と生年月日の前半が見えれば十分です。深夜のご到着でも問題ありません。',
+    faqQ8:'連れが別々に到着します／1名が遅れて来ます',
+    faqA8:'先に到着された方だけで、<b>実際にいらっしゃる人数で</b>チェックインしてご入室ください（4名予約・3名が先に到着 → <b>3名</b>で認証し入室）。<br>遅れて来られる方はキオスク不要で、お連れさまから客室キーをお受け取りください。代わりにその方の<b>身分証のお写真（番号の下桁は隠して）</b>をカカオトークチャンネルへお送りください。<br>→ <a href="checkin.html">セルフチェックイン案内を見る</a>',
 
     // === 추가 옵션 페이지 (2026-12 추가) ===
     oH1:'追加オプション申込・料金案内',
@@ -596,6 +626,16 @@ var I18N = {
   },
 
   zh: {
+    mPbT:'停车场评价活动申请', mPbD:'东大邱站第3收费停车场收据＋评价＝返还50%',
+
+    // === 일행 분리 입실 (2026-12 추가) ===
+    ciLateT:'👥 同行者分开到达',
+    ciLate1:'先到的人可按<b>实际到场人数</b>办理入住。<br>例）预订4人·3人先到 → 在自助机上按<b>3人</b>认证后入住。',
+    ciLate2:'晚到的人<b>无需再次使用自助机</b>，向先入住的同行者拿客房钥匙即可。',
+    ciLate3:'请将晚到者的<b>证件照片</b>发送至下方KakaoTalk频道。为了安全住宿，需要确认全部入住人员身份。',
+    ciLateEnd:'📸 拍摄时请<b>务必遮挡证件号码后几位</b>。只需看到姓名和出生日期前半部分即可。深夜到达也没关系。',
+    faqQ8:'同行者分开到达／有一人晚到怎么办？',
+    faqA8:'先到的人按<b>实际到场人数</b>办理入住（预订4人·3人先到 → 按<b>3人</b>认证后入住）。<br>晚到的人无需使用自助机，向同行者拿钥匙即可。请将其<b>证件照片（遮挡号码后几位）</b>发送至KakaoTalk频道。<br>→ <a href="checkin.html">查看自助入住指南</a>',
 
     // === 추가 옵션 페이지 (2026-12 추가) ===
     oH1:'附加选项申请 · 价目表',
