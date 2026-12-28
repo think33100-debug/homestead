@@ -164,3 +164,13 @@ body{padding-top:0}
 /* 탭 영역 최소 44px — 카카오톡 인앱 브라우저 대응 */
 .langbtn{min-height:44px; padding-left:14px; padding-right:14px}
 button, .btn, .item, .optmenu, .flowtab, summary{touch-action:manipulation}
+
+/* 보조 안내 한 줄 */
+.hintline{margin:-8px 0 16px; font-size:12.5px; line-height:1.6; color:var(--ink-soft); word-break:keep-all}
+.hintline a{color:var(--pine); font-weight:800; text-decoration:underline; text-underline-offset:2px}
+
+/* 환불 안내 박스 */
+.refundbox{background:#f3f6f4; border:1px solid #d8e2dc; border-radius:14px; padding:15px 16px; margin-bottom:14px}
+.refundbox .rbt{font-size:14.5px; font-weight:800; color:var(--pine); margin-bottom:9px; letter-spacing:-.01em}
+.refundbox p{margin:0 0 7px; font-size:13px; line-height:1.65; color:var(--ink); word-break:keep-all}
+.refundbox p:last-of-type{margin-bottom:0}

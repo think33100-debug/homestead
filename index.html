@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=23">
+<link rel="stylesheet" href="app.css?v=24">
 <style>
   body{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 18px 48px}
   .item{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line);
@@ -64,13 +64,13 @@
         <div class="flowstep"><div class="fn">1</div><div class="fx" data-i18n="flowA1">건물 앞 <b>이중주차 4대</b>까지 무료예요. <b>전면주차로 스토퍼까지</b> 넣어주세요. → <a href="parking.html">주차 등록하기</a></div></div>
         <div class="flowstep"><div class="fn">2</div><div class="fx" data-i18n="flowA2">키오스크에서 <b>[예약 체크인]</b> → 예약번호 또는 예약자명 입력</div></div>
         <div class="flowstep"><div class="fn">3</div><div class="fx" data-i18n="flowA3"><b>신분증 인증</b> 후 객실키 수령. PASS 앱은 인증이 안 돼요. → <a href="checkin.html">준비물 확인</a></div></div>
-        <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowA4">입실 전에 짐만 맡기실 수도 있어요. → <a href="baggage.html">짐 보관</a></div></div>
+        <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowA4">입실 전에 짐만 맡기실 수도 있어요. <b>객실 호수를 몰라도</b> 카카오톡으로 예약자 성함만 주시면 안내해 드려요. → <a href="baggage.html">짐 보관</a></div></div>
       </div>
       <div class="flowpane" data-p="1">
         <div class="flowstep"><div class="fn">1</div><div class="fx" data-i18n="flowB1">와이파이는 <b>비밀번호가 없어요.</b> 목록에서 <b>FREE + 내 객실번호</b>를 선택하세요. 예) 203호 → <b>FREE 203</b></div></div>
         <div class="flowstep"><div class="fn">2</div><div class="fx" data-i18n="flowB2">도어락 · 세탁실 · 어메니티 위치는 여기에 다 있어요. → <a href="tips.html">이용 Tip 보기</a></div></div>
         <div class="flowstep"><div class="fn">3</div><div class="fx" data-i18n="flowB3">쓰레기는 <b>정해진 곳에</b> 버려주세요. → <a href="trash.html">배출 안내</a></div></div>
-        <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowB4">더 머물고 싶으시면 <b>레이트 체크아웃</b>도 가능해요. → <a href="option.html">추가 옵션 · 요금</a></div></div>
+        <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowB4">더 머물고 싶으시면 <b>레이트 체크아웃</b>도 가능해요. 인원이 줄었다면 <b>2만원당 1시간</b>으로 바꿔드려요. → <a href="option.html">추가 옵션 · 요금</a></div></div>
       </div>
       <div class="flowpane" data-p="2">
         <div class="flowstep"><div class="fn">1</div><div class="fx" data-i18n="flowC1">퇴실은 <b>오전 11시</b>까지예요.</div></div>
@@ -190,14 +190,22 @@
       <summary><span class="rank">9</span><span data-i18n="faqQ9">차를 빼야 하는데 앞차가 막고 있어요</span></summary>
       <div class="fa" data-i18n="faqA9">이중주차라 생길 수 있는 상황이에요.<br><b>1.</b> 앞차 유리창에 적힌 <b>연락처로 전화</b>해서 차를 빼달라고 부탁해 주세요. 보통 이게 가장 빠릅니다.<br><b>2.</b> 전화하기 어려우시면 아래 <b>카카오톡으로 그 차량번호</b>를 보내주세요. 저희가 대신 연락드립니다.<br><b>3.</b> <b>연락처가 안 붙어 있는 차</b>여도 괜찮아요. 차량번호만 알려주시면 확인해서 연락드릴게요.<br>→ <a href="parking.html">주차 등록 · 현황 보기</a></div>
     </details>
+    <details>
+      <summary><span class="rank">10</span><span data-i18n="faqQ10">객실 호수를 모르는데 짐 보관은 어떻게 신청하나요?</span></summary>
+      <div class="fa" data-i18n="faqA10">괜찮습니다. 아래 <b>카카오톡으로 예약자 성함</b>만 남겨주시면, 예약 확인 후 객실 호수를 바로 안내해 드려요. 그 다음에 짐 보관을 신청하시면 됩니다.<br>→ <a href="baggage.html">짐 보관 신청하기</a></div>
+    </details>
+    <details>
+      <summary><span class="rank">11</span><span data-i18n="faqQ11">추가 인원이 줄었는데 환불 가능한가요?</span></summary>
+      <div class="fa" data-i18n="faqA11">추가 인원 요금은 <b>입실 7일 전까지 환불</b>해 드립니다. 이후에는 객실 운영과 사전 준비 일정 때문에 환불이 어려운 점 양해 부탁드립니다.<br>대신 <b>추가 인원 요금 2만원당 얼리 체크인 또는 레이트 체크아웃 1시간</b>으로 바꿔드리고 있어요. 원하시는 시간을 남겨주시면 가능 여부를 확인해 드립니다.<br>→ <a href="option.html">추가 옵션 · 요금 보기</a></div>
+    </details>
   </div>
 
   <a class="kakao" href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener" style="margin-top:6px" data-i18n="kakao">💬 카카오톡으로 문의하기</a>
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=23"></script>
-<script src="i18n.js?v=23"></script>
+<script src="app.js?v=24"></script>
+<script src="i18n.js?v=24"></script>
 <script>
   loadConfig(function(c){
     if(c.placeName) document.getElementById('title').textContent = c.placeName;
