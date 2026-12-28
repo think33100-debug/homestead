@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>홈스테드 스테이</title>
-<link rel="stylesheet" href="app.css?v=24">
+<link rel="stylesheet" href="app.css?v=25">
 <style>
   body{min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:0 18px 48px}
   .item{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line);
@@ -69,7 +69,7 @@
       <div class="flowpane" data-p="1">
         <div class="flowstep"><div class="fn">1</div><div class="fx" data-i18n="flowB1">와이파이는 <b>비밀번호가 없어요.</b> 목록에서 <b>FREE + 내 객실번호</b>를 선택하세요. 예) 203호 → <b>FREE 203</b></div></div>
         <div class="flowstep"><div class="fn">2</div><div class="fx" data-i18n="flowB2">도어락 · 세탁실 · 어메니티 위치는 여기에 다 있어요. → <a href="tips.html">이용 Tip 보기</a></div></div>
-        <div class="flowstep"><div class="fn">3</div><div class="fx" data-i18n="flowB3">쓰레기는 <b>정해진 곳에</b> 버려주세요. → <a href="trash.html">배출 안내</a></div></div>
+        <div class="flowstep"><div class="fn">3</div><div class="fx" data-i18n="flowB3">쓰레기는 <b>정해진 곳에</b> 버려주세요. 케이크 등 <b>냉장 · 냉동</b>은 지하 창고에 맡기실 수 있어요. → <a href="trash.html">배출 안내</a></div></div>
         <div class="flowstep"><div class="fn">4</div><div class="fx" data-i18n="flowB4">더 머물고 싶으시면 <b>레이트 체크아웃</b>도 가능해요. 인원이 줄었다면 <b>2만원당 1시간</b>으로 바꿔드려요. → <a href="option.html">추가 옵션 · 요금</a></div></div>
       </div>
       <div class="flowpane" data-p="2">
@@ -198,14 +198,18 @@
       <summary><span class="rank">11</span><span data-i18n="faqQ11">추가 인원이 줄었는데 환불 가능한가요?</span></summary>
       <div class="fa" data-i18n="faqA11">추가 인원 요금은 <b>입실 7일 전까지 환불</b>해 드립니다. 이후에는 객실 운영과 사전 준비 일정 때문에 환불이 어려운 점 양해 부탁드립니다.<br>대신 <b>추가 인원 요금 2만원당 얼리 체크인 또는 레이트 체크아웃 1시간</b>으로 바꿔드리고 있어요. 원하시는 시간을 남겨주시면 가능 여부를 확인해 드립니다.<br>→ <a href="option.html">추가 옵션 · 요금 보기</a></div>
     </details>
+    <details>
+      <summary><span class="rank">12</span><span data-i18n="faqQ12">케이크 같은 걸 냉장 · 냉동 보관할 수 있나요?</span></summary>
+      <div class="fa" data-i18n="faqA12">가능합니다.<br><b>작은 물품</b>(일반 레터링 케이크 정도)은 <b>객실 냉장고</b>에 넣어드려요. 104호는 더 큰 것도 들어갑니다.<br><b>큰 물품</b>(성심당 망고시루 케이크 등)이나 <b>냉동 보관</b>은 <b>지하 창고</b>의 냉장고 · 냉동고를 이용하시면 크기 제한 없이 가능해요.<br>📍 지하 창고는 1층 <b>나무문 옆 흰색 창고문</b>으로 들어가시면 됩니다. 문 비밀번호는 카카오톡으로 안내해 드려요.<br>→ <a href="baggage.html">짐 보관 안내 보기</a></div>
+    </details>
   </div>
 
   <a class="kakao" href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener" style="margin-top:6px" data-i18n="kakao">💬 카카오톡으로 문의하기</a>
   <footer id="footer">Copyright &copy; 2026 홈스테드 스테이 All rights reserved.</footer>
 </div>
 <div class="toast" id="toast"></div>
-<script src="app.js?v=24"></script>
-<script src="i18n.js?v=24"></script>
+<script src="app.js?v=25"></script>
+<script src="i18n.js?v=25"></script>
 <script>
   loadConfig(function(c){
     if(c.placeName) document.getElementById('title').textContent = c.placeName;

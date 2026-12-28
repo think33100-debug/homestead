@@ -3,6 +3,10 @@
 var I18N = {
   ko: {
 
+    cold5:'📍 <b>지하 창고 위치</b> — 1층 <b>나무문 옆 흰색 창고문</b>으로 들어가시면 냉장고와 냉동고가 있습니다. 문 비밀번호는 아래 카카오톡으로 안내해 드려요.',
+    faqQ12:'케이크 같은 걸 냉장 · 냉동 보관할 수 있나요?',
+    faqA12:'가능합니다.<br><b>작은 물품</b>(일반 레터링 케이크 정도)은 <b>객실 냉장고</b>에 넣어드려요. 104호는 더 큰 것도 들어갑니다.<br><b>큰 물품</b>(성심당 망고시루 케이크 등)이나 <b>냉동 보관</b>은 <b>지하 창고</b>의 냉장고 · 냉동고를 이용하시면 크기 제한 없이 가능해요.<br>📍 지하 창고는 1층 <b>나무문 옆 흰색 창고문</b>으로 들어가시면 됩니다. 문 비밀번호는 카카오톡으로 안내해 드려요.<br>→ <a href="baggage.html">짐 보관 안내 보기</a>',
+
     bagNoRoom:'🙋 객실 호수를 모르시나요? <a href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener">카카오톡으로 예약자 성함</a>을 남겨주시면 확인 후 바로 안내해 드립니다.',
     oRefT:'💳 인원이 줄었어요 · 환불 되나요?',
     oRef1:'추가 인원 요금은 <b>입실 7일 전까지 환불</b>해 드립니다.',
@@ -29,7 +33,7 @@ var I18N = {
     flowA4:'입실 전에 짐만 맡기실 수도 있어요. <b>객실 호수를 몰라도</b> 카카오톡으로 예약자 성함만 주시면 안내해 드려요. → <a href="baggage.html">짐 보관</a>',
     flowB1:'와이파이는 <b>비밀번호가 없어요.</b> 목록에서 <b>FREE + 내 객실번호</b>를 선택하세요. 예) 203호 → <b>FREE 203</b>',
     flowB2:'도어락 · 세탁실 · 어메니티 위치는 여기에 다 있어요. → <a href="tips.html">이용 Tip 보기</a>',
-    flowB3:'쓰레기는 <b>정해진 곳에</b> 버려주세요. → <a href="trash.html">배출 안내</a>',
+    flowB3:'쓰레기는 <b>정해진 곳에</b> 버려주세요. 케이크 등 <b>냉장 · 냉동</b>은 지하 창고에 맡기실 수 있어요. → <a href="trash.html">배출 안내</a>',
     flowB4:'더 머물고 싶으시면 <b>레이트 체크아웃</b>도 가능해요. 인원이 줄었다면 <b>2만원당 1시간</b>으로 바꿔드려요. → <a href="option.html">추가 옵션 · 요금</a>',
     flowC1:'퇴실은 <b>오전 11시</b>까지예요.',
     flowC2:'키오스크에서 <b>[퇴실] 버튼</b>을 누르고 <b>객실키를 반납</b>해 주세요. 반납해야 퇴실 처리가 됩니다.',
@@ -248,6 +252,10 @@ var I18N = {
 
   en: {
 
+    cold5:'📍 <b>Where the basement store room is</b> — on the ground floor, go through the <b>white store-room door next to the wooden door</b>; the fridge and freezer are inside. We will send you the door code on KakaoTalk.',
+    faqQ12:'Can you keep a cake or food chilled or frozen?',
+    faqA12:'Yes.<br><b>Small items</b> (a normal lettering cake) go in the <b>fridge in your room</b>. Room 104 fits larger ones.<br><b>Large items</b> (a Sungsimdang mango cake, for example) and anything that needs <b>freezing</b> go in the fridge or freezer in the <b>basement store room</b> — no size limit there.<br>📍 On the ground floor, go through the <b>white store-room door next to the wooden door</b>. We will send you the door code on KakaoTalk.<br>→ <a href="baggage.html">See luggage storage</a>',
+
     bagNoRoom:'🙋 Don\'t know your room number? <a href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener">Send us the name on the booking on KakaoTalk</a> and we will look it up and tell you right away.',
     oRefT:'💳 Fewer guests now — can I get a refund?',
     oRef1:'The extra-guest fee is <b>refundable up to 7 days before check-in</b>.',
@@ -274,7 +282,7 @@ var I18N = {
     flowA4:'You can drop off bags before check-in. <b>Even if you don\'t know your room number</b>, send us the name on the booking on KakaoTalk and we will tell you. → <a href="baggage.html">Luggage storage</a>',
     flowB1:'The Wi-Fi has <b>no password.</b> Pick <b>FREE + your room number</b> from the list. e.g. room 203 → <b>FREE 203</b>',
     flowB2:'Door lock, laundry room and amenities are all explained here. → <a href="tips.html">Stay tips</a>',
-    flowB3:'Please put rubbish <b>in the right place</b>. → <a href="trash.html">Rubbish guide</a>',
+    flowB3:'Please put rubbish <b>in the right place</b>. Cakes and anything needing <b>chilling or freezing</b> can go in the basement store room. → <a href="trash.html">Rubbish guide</a>',
     flowB4:'Want to stay longer? <b>Late check-out</b> is available. If fewer guests came, we convert the fee at <b>1 hour per ₩20,000</b>. → <a href="option.html">Options & prices</a>',
     flowC1:'Check-out is by <b>11 AM</b>.',
     flowC2:'Press <b>[퇴실]</b> (Check out) at the kiosk and <b>return the room key</b>. Check-out is not complete until the key is returned.',
@@ -487,6 +495,10 @@ var I18N = {
 
   ja: {
 
+    cold5:'📍 <b>地下倉庫の場所</b> — 1階の<b>木の扉の隣にある白い倉庫の扉</b>からお入りいただくと、冷蔵庫と冷凍庫があります。扉の暗証番号は下のカカオトークでご案内します。',
+    faqQ12:'ケーキなどを冷蔵・冷凍で保管できますか？',
+    faqA12:'可能です。<br><b>小さなもの</b>（一般的なレタリングケーキ程度）は<b>客室の冷蔵庫</b>にお入れします。104号室はより大きなものも入ります。<br><b>大きなもの</b>（聖心堂マンゴーケーキなど）や<b>冷凍保管</b>は<b>地下倉庫</b>の冷蔵庫・冷凍庫をご利用いただけます。サイズ制限はありません。<br>📍 地下倉庫は1階の<b>木の扉の隣にある白い倉庫の扉</b>からお入りください。扉の暗証番号はカカオトークでご案内します。<br>→ <a href="baggage.html">荷物預かり案内を見る</a>',
+
     bagNoRoom:'🙋 客室番号がわからないですか？ <a href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener">カカオトークにご予約者さまのお名前</a>をお送りいただければ、確認してすぐにご案内します。',
     oRefT:'💳 人数が減りました・返金できますか？',
     oRef1:'追加人数の料金は<b>ご入室の7日前まで返金</b>いたします。',
@@ -513,7 +525,7 @@ var I18N = {
     flowA4:'ご入室前にお荷物だけお預けいただけます。<b>客室番号がわからなくても</b>、カカオトークにご予約者さまのお名前をお送りいただければご案内します。 → <a href="baggage.html">荷物預かり</a>',
     flowB1:'Wi-Fiは<b>パスワードがありません。</b>一覧から<b>FREE + 客室番号</b>をお選びください。例）203号 → <b>FREE 203</b>',
     flowB2:'ドアロック・ランドリー・アメニティの場所はこちらに。 → <a href="tips.html">ご利用Tipを見る</a>',
-    flowB3:'ゴミは<b>決められた場所に</b>お出しください。 → <a href="trash.html">ゴミ出し案内</a>',
+    flowB3:'ゴミは<b>決められた場所に</b>お出しください。ケーキなどの<b>冷蔵・冷凍</b>は地下倉庫にお預けいただけます。 → <a href="trash.html">ゴミ出し案内</a>',
     flowB4:'もう少し滞在されたい方は<b>レイトチェックアウト</b>もどうぞ。人数が減った場合は<b>20,000ウォンにつき1時間</b>に振り替えます。 → <a href="option.html">追加オプション・料金</a>',
     flowC1:'ご退室は<b>午前11時</b>までです。',
     flowC2:'キオスクで<b>[퇴실]</b>（退室）ボタンを押し、<b>客室キーをご返却</b>ください。ご返却まで退室処理は完了しません。',
@@ -726,6 +738,10 @@ var I18N = {
 
   zh: {
 
+    cold5:'📍 <b>地下储藏室位置</b> — 一楼<b>木门旁边的白色储藏室门</b>进去，里面有冰箱和冷冻柜。门锁密码会通过下方KakaoTalk告知您。',
+    faqQ12:'蛋糕之类可以冷藏·冷冻保管吗？',
+    faqA12:'可以。<br><b>小件物品</b>（普通裱字蛋糕大小）会放入<b>客房冰箱</b>。104号房可放更大的。<br><b>大件物品</b>（如圣心堂芒果蛋糕）或需要<b>冷冻</b>的，可使用<b>地下储藏室</b>的冰箱·冷冻柜，没有尺寸限制。<br>📍 地下储藏室从一楼<b>木门旁的白色储藏室门</b>进入。门锁密码会通过KakaoTalk告知。<br>→ <a href="baggage.html">查看行李寄存指南</a>',
+
     bagNoRoom:'🙋 不知道房号？请通过 <a href="http://pf.kakao.com/_UxeKxin/chat" target="_blank" rel="noopener">KakaoTalk 发送预订人姓名</a>，我们确认后马上告知您。',
     oRefT:'💳 人数减少了·可以退款吗？',
     oRef1:'加人费用<b>在入住7天前可以退款</b>。',
@@ -752,7 +768,7 @@ var I18N = {
     flowA4:'入住前也可先寄存行李。<b>即使不知道房号</b>，通过KakaoTalk告知预订人姓名即可。 → <a href="baggage.html">行李寄存</a>',
     flowB1:'Wi-Fi<b>没有密码。</b>请在列表中选择<b>FREE + 您的房号</b>。例）203号 → <b>FREE 203</b>',
     flowB2:'门锁、洗衣房、洗漱用品位置都在这里。 → <a href="tips.html">查看使用Tip</a>',
-    flowB3:'垃圾请<b>投放到指定位置</b>。 → <a href="trash.html">垃圾投放指南</a>',
+    flowB3:'垃圾请<b>投放到指定位置</b>。蛋糕等需<b>冷藏·冷冻</b>的可存放在地下储藏室。 → <a href="trash.html">垃圾投放指南</a>',
     flowB4:'想多住一会儿？还可以<b>延迟退房</b>。人数减少时可按<b>每20,000韩元换1小时</b>。 → <a href="option.html">附加选项·价格</a>',
     flowC1:'退房时间为<b>上午11点</b>前。',
     flowC2:'请在自助机点击<b>[퇴실]</b>（退房）按钮并<b>归还客房钥匙</b>。未归还则退房未完成。',
